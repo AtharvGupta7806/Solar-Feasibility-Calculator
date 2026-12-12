@@ -3,70 +3,80 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web-Based Rooftop Solar Feasibility &amp; Energy Savings Estimator</title>
+  <title>Web-Based Rooftop Solar Feasibility &amp; Energy Saving Estimator</title>
   <link rel="stylesheet" href="style.css">
   <!-- Chart.js via CDN for interactive solar cost and payback visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
-<body data-theme="light">
+<body data-theme="dark">
 
   <!-- =========================================================
-       VIEW 1: DARK MINIMALIST HERO + VIDEO LOOP + SPOTLIGHT
+       VIEW 1: DARK MINIMALIST HERO + VANTA.JS DOTS + SPOTLIGHT
        ========================================================= -->
   <section id="welcome-view" class="view view-active" aria-label="Welcome Screen">
-    <!-- Dual stacked background videos for seamless crossfade looping -->
-    <video id="bgVideo1" class="welcome-bg-video video-visible" src="assets/intro.mp4" poster="assets/poster.jpg" muted playsinline preload="auto" aria-hidden="true"></video>
-  <video id="bgVideo2" class="welcome-bg-video" src="assets/intro.mp4" muted playsinline preload="metadata" aria-hidden="true"></video>
-
-    <!-- Dark tint, subtle dot-grid pattern, and cursor spotlight layers -->
-    <div class="welcome-video-tint" aria-hidden="true"></div>
-    <div class="welcome-dot-grid" aria-hidden="true"></div>
+    <!-- Cursor spotlight layer above Vanta.js DOTS canvas -->
     <div class="welcome-spotlight" aria-hidden="true"></div>
 
-    <!-- Centered, un-boxed minimalist editorial hero content -->
+    <!-- Centered minimalist editorial hero content with spacious Vanta DOTS showcase -->
     <div class="welcome-hero">
-      <div class="hero-pill">Aligned with UN SDG 7 &amp; SDG 13</div>
+      <div class="welcome-top-cluster">
+        <h1 class="hero-headline">
+          Web-Based Rooftop Solar Feasibility &amp; Energy Saving Estimator
+        </h1>
 
-      <h1 class="hero-headline">
-        Web-Based Rooftop Solar Feasibility &amp; Energy Savings Estimator
-      </h1>
-
-      <p class="hero-subheadline">
-        Every month, your roof lets free energy slip away. Turn sunlight into measurable savings.
-      </p>
-
-      <!-- Three clean inline stat highlights separated by thin vertical dividers -->
-      <div class="hero-stats-row" aria-label="Key Estimator Highlights">
-        <div class="hero-stat-item">
-          <span class="hero-stat-value">Up to &#8377;78,000</span>
-          <span class="hero-stat-label">PM Surya Ghar Subsidy</span>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat-item">
-          <span class="hero-stat-value">~3&ndash;4 Years</span>
-          <span class="hero-stat-label">Typical Payback</span>
-        </div>
-        <div class="hero-stat-divider" aria-hidden="true"></div>
-        <div class="hero-stat-item">
-          <span class="hero-stat-value">100% Transparent</span>
-          <span class="hero-stat-label">Live Formulas &amp; Sources</span>
-        </div>
+        <p class="hero-sdg-line">
+          ALIGNED WITH <span class="sdg-accent">SDG 7 &amp; 13</span>
+        </p>
       </div>
 
-      <div class="hero-cta-wrap">
-        <button type="button" id="switch-to-solar-btn" class="sunrise-cta-btn">
-          <span>Switch to Solar</span>
-          <span class="cta-arrow" aria-hidden="true">&rarr;</span>
-        </button>
+      <!-- Uninterrupted open space showcasing the animated Vanta DOTS particles -->
+      <div class="welcome-vanta-stage" aria-hidden="true"></div>
+
+      <!-- Description, stats, and CTA positioned at bottom -->
+      <div class="welcome-bottom-cluster">
+        <p class="hero-subheadline">
+          Every month, your roof lets free energy slip away. Turn sunlight into measurable savings.
+        </p>
+
+        <!-- Three clean inline stat highlights separated by thin vertical dividers -->
+        <div class="hero-stats-row" aria-label="Key Estimator Highlights">
+          <div class="hero-stat-item">
+            <span class="hero-stat-value">Up to &#8377;78,000</span>
+            <span class="hero-stat-label">PM Surya Ghar Subsidy</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-value">~3&ndash;4 Years</span>
+            <span class="hero-stat-label">Typical Payback</span>
+          </div>
+          <div class="hero-stat-divider" aria-hidden="true"></div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-value">100% Transparent</span>
+            <span class="hero-stat-label">Live Formulas &amp; Sources</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-wrap">
+          <div class="cta-border-shell">
+            <span class="cta-border-halo" aria-hidden="true"></span>
+            <button type="button" id="switch-to-solar-btn" class="sunrise-cta-btn">
+              <span class="cta-label">Let&rsquo;s Calculate</span>
+              <svg class="cta-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m13 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- =========================================================
-       VIEW 2: MODERN UN-BOXED CALCULATOR & METHODOLOGY DASHBOARD
+       VIEW 2: SIMPLIFIED ARCHITECTURAL SOLAR CALCULATOR DASHBOARD
        ========================================================= -->
   <section id="calculator-view" class="view view-hidden" aria-label="Solar Calculator Dashboard">
-    <!-- Minimal sticky top bar -->
+    <!-- Clean architectural topbar -->
     <header class="dashboard-topbar">
       <div class="topbar-inner">
         <button type="button" id="back-welcome-btn" class="topbar-back-btn">
@@ -74,14 +84,14 @@
         </button>
 
         <div class="topbar-title">
-          Web-Based Rooftop Solar Feasibility &amp; Energy Savings Estimator
+          <span>Solar Feasibility &amp; Savings Estimator</span>
         </div>
 
         <div class="topbar-actions">
-          <a href="#methodology-zone" class="topbar-anchor">Methodology &darr;</a>
+          <a href="#methodology-zone" class="topbar-anchor">How It Works &darr;</a>
           <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Light or Dark Mode">
-            <span id="theme-icon" aria-hidden="true">&#9790;</span>
-            <span id="theme-label">Dark</span>
+            <span id="theme-icon" aria-hidden="true">&#9728;</span>
+            <span id="theme-label">Light</span>
           </button>
         </div>
       </div>
@@ -90,18 +100,21 @@
     <main class="dashboard-container">
 
       <!-- =======================================================
-           TOP SECTION: LIVE CALCULATOR & RESULTS (UN-BOXED)
+           PRIMARY SECTION: HOME INPUTS + FINANCIAL RESULTS
            ======================================================= -->
       <section id="calculator-zone" class="editorial-section">
-        <div class="section-intro">
-          <span class="section-eyebrow">Live Feasibility Estimator</span>
-          <h2>Estimate Your Rooftop Solar Potential</h2>
-        </div>
+        <header class="studio-sheet-header">
+          <h2 class="studio-display-title">Estimate Your Home Solar System &amp; Savings</h2>
+          <p class="studio-lead-note">
+            Enter your monthly electricity bill, available roof space, and location to see a realistic system size, estimated subsidy, and yearly savings.
+          </p>
+        </header>
 
         <div class="calculator-split">
-          <!-- Left: Translucent Glass Input Controls -->
-          <aside class="glass-surface input-panel" aria-label="Calculator Inputs">
-            <h3 class="subsection-title">Home &amp; Location Inputs</h3>
+          <!-- Left: Simple Everyday Input Controls -->
+          <aside class="blueprint-panel input-panel" aria-label="Your Home Details">
+            <div class="panel-corner-marks" aria-hidden="true"></div>
+            <h3 class="subsection-title">Your Home Details</h3>
 
             <!-- Monthly Electricity Bill -->
             <div class="input-group">
@@ -120,117 +133,238 @@
               </div>
             </div>
 
-            <!-- Usable Rooftop Area -->
+            <!-- Available Roof Space -->
             <div class="input-group">
               <div class="label-row">
-                <label for="roof-number">Usable Rooftop Area (sq. ft.)</label>
+                <label for="roof-number">Available Roof Space (sq. ft.)</label>
                 <span class="input-range-hint">50 &ndash; 2,000 sq. ft.</span>
               </div>
               <div class="number-input-wrap">
                 <input type="number" id="roof-number" min="50" max="2000" step="10" value="300">
                 <span class="input-affix">sq. ft.</span>
               </div>
-              <input type="range" id="roof-slider" class="range-slider" min="50" max="2000" step="10" value="300" aria-label="Usable rooftop area slider">
+              <input type="range" id="roof-slider" class="range-slider" min="50" max="2000" step="10" value="300" aria-label="Available roof space slider">
               <div class="range-minmax">
                 <span>50 sq. ft.</span>
                 <span>2,000 sq. ft.</span>
               </div>
+              <p class="input-helper">Open, shade-free terrace area available for panels.</p>
             </div>
 
-            <!-- Electricity Tariff -->
+            <!-- Electricity Rate -->
             <div class="input-group">
-              <label for="tariff-select">Electricity Tariff (&#8377;/kWh)</label>
+              <label for="tariff-select">Electricity Rate (&#8377;/kWh)</label>
               <select id="tariff-select" class="select-input">
                 <option value="7.5" selected>Bengaluru BESCOM Avg (&#8377;7.50 / kWh)</option>
                 <option value="6.5">Standard Domestic (&#8377;6.50 / kWh)</option>
                 <option value="8.5">High Slab Tariff (&#8377;8.50 / kWh)</option>
                 <option value="5.5">Low / Subsidized Slab (&#8377;5.50 / kWh)</option>
               </select>
+              <p class="input-helper">Average price per unit on your electricity bill.</p>
             </div>
 
-            <!-- Location / Solar Irradiance -->
+            <!-- Your Location -->
             <div class="input-group">
-              <label for="irradiance-select">Location / Solar Irradiance Zone</label>
+              <label for="irradiance-select">Your Location</label>
               <select id="irradiance-select" class="select-input">
                 <option value="4.6" selected>Bengaluru (4.6 kWh/m&sup2;/day)</option>
                 <option value="5.2">Northern Plains (5.2 kWh/m&sup2;/day)</option>
                 <option value="4.8">Central India (4.8 kWh/m&sup2;/day)</option>
                 <option value="4.2">Coastal / Hill Region (4.2 kWh/m&sup2;/day)</option>
               </select>
+              <p class="input-helper">Estimates average daily sunlight in your region.</p>
             </div>
 
             <p class="input-live-caption">
-              All metrics, charts, and step-by-step calculations below update live as you adjust any input.
+              Results update automatically as you adjust your details.
             </p>
           </aside>
 
-          <!-- Right: Score Ring + 6 Un-Boxed Editorial KPI Metrics -->
+          <!-- Right: Financial Results Priority + Visuals -->
           <div class="results-flow">
-            <!-- Glass Suitability Score Strip -->
-            <div class="glass-surface score-hero">
-              <div class="score-ring-container">
-                <svg class="score-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
-                  <circle class="score-ring-track" cx="70" cy="70" r="58"></circle>
-                  <circle id="score-ring-progress" class="score-ring-fill" cx="70" cy="70" r="58"></circle>
-                </svg>
-                <div class="score-ring-label">
-                  <span id="score-value" class="score-number">88</span>
-                  <span class="score-out-of">/ 100</span>
+
+            <!-- Priority 1: Financial & System Summary (A -> H) -->
+            <div class="results-summary-sheet">
+              <div id="roof-insufficient-warning" class="roof-warning-banner" role="alert" hidden>
+                <strong>Insufficient Roof Space:</strong> A standard minimum 1.0 kW solar system requires ~100 sq. ft. (at 100 sq. ft./kW). Your entered space is below this minimum; the financial figures below reflect a 1.0 kW reference system only if additional shade-free space is available.
+              </div>
+              <!-- A: Recommended System + B/C/D: Cost & Subsidy Breakdown -->
+              <div class="summary-top-row">
+                <div class="summary-primary-block">
+                  <div class="metric-label">Recommended Solar System</div>
+                  <div id="kpi-capacity" class="stat-value-xl">3.0 kW</div>
+                  <div id="kpi-capacity-sub" class="stat-sub">Requires ~300 sq. ft. of roof space</div>
+                  <div class="spec-bar-wrap">
+                    <div class="spec-bar-meta">
+                      <span>Roof space used</span>
+                      <span id="roof-util-pct-text">100%</span>
+                    </div>
+                    <div class="spec-ruler-track">
+                      <div id="roof-util-bar" class="spec-ruler-fill fill-orange"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="summary-cost-block">
+                  <div class="cost-trio-grid">
+                    <div>
+                      <div class="metric-label">Estimated Total System Cost</div>
+                      <div id="ruler-gross-label" class="stat-value-md">&#8377;1,74,000</div>
+                      <div class="stat-note">Estimated cost before subsidy</div>
+                    </div>
+
+                    <div>
+                      <div class="metric-label">Government Solar Subsidy</div>
+                      <div id="kpi-subsidy" class="stat-value-md accent-green">&#8377;78,000</div>
+                      <div class="stat-note">Estimated PM Surya Ghar aid, subject to eligibility</div>
+                    </div>
+
+                    <div>
+                      <div class="metric-label">Your Estimated Cost After Subsidy</div>
+                      <div id="kpi-net-cost" class="stat-value-lg accent-orange">&#8377;96,000</div>
+                      <div class="stat-note">Total cost minus subsidy</div>
+                    </div>
+                  </div>
+
+                  <!-- Proportional Cost vs Subsidy Bar -->
+                  <div class="split-ruler-wrap" aria-label="Total Cost Breakdown">
+                    <div class="split-ruler-bar">
+                      <div id="ruler-subsidy-bar" class="split-seg seg-subsidy" style="width: 45%"></div>
+                      <div id="ruler-net-bar" class="split-seg seg-net" style="width: 55%"></div>
+                    </div>
+                    <div class="split-ruler-ticks">
+                      <span id="ruler-subsidy-pct">Subsidy 45%</span>
+                      <span id="ruler-net-pct">Your cost 55%</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
-              <div class="score-details">
-                <div class="score-title-row">
-                  <h3>Solar Suitability Score</h3>
-                  <span id="score-badge" class="status-badge status-high">Highly Suitable</span>
+              <!-- E / F / G / H: Savings, Payback, Generation, Environmental Benefits -->
+              <div class="kpi-editorial-grid">
+                <div class="kpi-item">
+                  <div class="kpi-label">Annual Electricity Bill Savings</div>
+                  <div id="kpi-savings" class="kpi-value accent-orange">&#8377;30,222/yr</div>
+                  <div id="kpi-savings-month" class="kpi-sub">Approx. &#8377;2,519 / month</div>
+                  <div class="stat-note">Estimated reduction in electricity expenses</div>
+                  <div class="mini-scale-track" aria-hidden="true">
+                    <div id="bill-offset-bar" class="mini-scale-fill"></div>
+                  </div>
+                  <div id="bill-offset-label" class="mini-scale-caption">Covers ~84% of annual usage</div>
                 </div>
-                <p id="score-recommendation" class="score-recommendation">
-                  Strong match: a 3.0 kW system offsets most of your bill and recovers its net cost quickly.
-                </p>
-                <div class="score-submetrics">
-                  <span>Roof Adequacy: <strong id="mini-roof-pts">29</strong>/35</span>
-                  <span>Payback Feasibility: <strong id="mini-payback-pts">34</strong>/35</span>
-                  <span>Bill Offset: <strong id="mini-offset-pts">25</strong>/30</span>
+
+                <div class="kpi-item">
+                  <div class="kpi-label">Estimated Payback Period</div>
+                  <div id="kpi-payback" class="kpi-value">3.2 Years</div>
+                  <div class="kpi-sub">25-year typical panel life</div>
+                  <div class="stat-note">Time for savings to recover your cost</div>
+                  <div class="horizon-ruler" aria-label="25-year payback timeline">
+                    <div class="horizon-track">
+                      <div id="payback-marker" class="horizon-cursor" style="left: 13%"></div>
+                    </div>
+                    <div class="horizon-ticks">
+                      <span>Yr 0</span>
+                      <span id="payback-marker-label">Yr 3.2</span>
+                      <span>Yr 25</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="kpi-item">
+                  <div class="kpi-label">Annual Solar Generation</div>
+                  <div id="kpi-generation" class="kpi-value">4,030 kWh/yr</div>
+                  <div id="kpi-generation-month" class="kpi-sub">~336 units / month</div>
+                  <div class="stat-note">Estimated clean power generated yearly</div>
+                </div>
+
+                <div class="kpi-item">
+                  <div class="kpi-label">Environmental Benefits</div>
+                  <div id="kpi-co2" class="kpi-value accent-green">3.30 Tons/yr</div>
+                  <div id="kpi-trees" class="kpi-sub">Equivalent to ~149 trees planted</div>
+                  <div class="stat-note">Estimated grid CO&#8322; emissions avoided</div>
                 </div>
               </div>
             </div>
 
-            <!-- 6 Open KPI Metrics with Thin Hairline Dividers -->
-            <div class="kpi-editorial-grid">
-              <div class="kpi-item">
-                <div class="kpi-label">Recommended Capacity</div>
-                <div id="kpi-capacity" class="kpi-value">3.0 kW</div>
-                <div id="kpi-capacity-sub" class="kpi-sub">Requires ~300 sq. ft. roof space</div>
+            <!-- Priority 2: Simplified Suitability & Rooftop Layout -->
+            <div class="studio-top-asymmetry">
+              <!-- Simplified Suitability Explanation -->
+              <div class="blueprint-panel score-hero">
+                <div class="panel-corner-marks" aria-hidden="true"></div>
+                <div class="score-main-row">
+                  <div class="score-ring-container">
+                    <svg class="score-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
+                      <circle class="score-ring-track" cx="70" cy="70" r="58"></circle>
+                      <circle id="score-ring-progress" class="score-ring-fill" cx="70" cy="70" r="58"></circle>
+                    </svg>
+                    <div class="score-ring-label">
+                      <span id="score-value" class="score-number">88</span>
+                      <span class="score-out-of">/ 100</span>
+                    </div>
+                  </div>
+
+                  <div class="score-details">
+                    <div class="score-title-row">
+                      <h3>Is Solar a Good Fit?</h3>
+                      <span id="score-badge" class="status-badge status-high">Highly Suitable</span>
+                    </div>
+                    <p id="score-recommendation" class="score-recommendation">
+                      Strong match: a 3.0 kW system offsets most of your bill and recovers its net cost in 3.2 years.
+                    </p>
+                  </div>
+                </div>
+
+                <details class="score-accordion">
+                  <summary>How is this score calculated?</summary>
+                  <div class="score-accordion-body">
+                    <p>Your score (bounded 30&ndash;98) adds three parts based on your inputs:</p>
+                    <ul class="score-points-list">
+                      <li><strong>Roof space fit:</strong> <span id="mini-roof-pts">29</span> / 35 points (whether your roof can hold the size needed for your bill)</li>
+                      <li><strong>Payback time:</strong> <span id="mini-payback-pts">34</span> / 35 points (faster cost recovery earns more points, peaking at &le;3 years)</li>
+                      <li><strong>Electricity bill covered:</strong> <span id="mini-offset-pts">25</span> / 30 points (share of annual electricity usage covered by solar)</li>
+                    </ul>
+                  </div>
+                </details>
               </div>
 
-              <div class="kpi-item">
-                <div class="kpi-label">PM Surya Ghar Subsidy</div>
-                <div id="kpi-subsidy" class="kpi-value kpi-accent-blue">&#8377;78,000</div>
-                <div id="kpi-net-cost" class="kpi-sub">Net Investment: &#8377;96,000</div>
-              </div>
+              <!-- Simplified Rooftop Panel Illustration -->
+              <div class="blueprint-panel rooftop-plan-panel" aria-label="Estimated Rooftop Layout">
+                <div class="panel-corner-marks" aria-hidden="true"></div>
+                <div class="blueprint-plan-head">
+                  <h3 class="blueprint-plan-title">Estimated Rooftop Layout</h3>
+                  <span id="bp-utilization-label" class="bp-stat-chip">100% Allocated</span>
+                </div>
 
-              <div class="kpi-item">
-                <div class="kpi-label">Annual Energy Savings</div>
-                <div id="kpi-savings" class="kpi-value">&#8377;30,222/yr</div>
-                <div id="kpi-savings-month" class="kpi-sub">Approx. &#8377;2,519 / month</div>
-              </div>
+                <div class="rooftop-svg-frame">
+                  <svg id="bp-roof-svg" class="rooftop-svg" viewBox="0 0 340 176" role="img" aria-label="Illustrative top-down diagram showing estimated solar panels inside your available roof space">
+                    <title>Illustrative diagram showing how the estimated solar panels fit inside your entered available roof space.</title>
+                    <defs>
+                      <pattern id="bp-grid-pat" width="20" height="20" patternUnits="userSpaceOnUse">
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.07" stroke-width="0.7"></path>
+                      </pattern>
+                    </defs>
+                    <rect x="0" y="0" width="340" height="176" fill="url(#bp-grid-pat)"></rect>
 
-              <div class="kpi-item">
-                <div class="kpi-label">Simple Payback Period</div>
-                <div id="kpi-payback" class="kpi-value">3.2 Years</div>
-                <div class="kpi-sub">25-year panel performance life</div>
-              </div>
+                    <!-- Available Roof Space Label -->
+                    <text id="bp-roof-dim-w" x="170" y="16" text-anchor="middle" class="bp-svg-text">Available Roof Space (~17.3 ft &times; 17.3 ft)</text>
 
-              <div class="kpi-item">
-                <div class="kpi-label">Annual Generation</div>
-                <div id="kpi-generation" class="kpi-value">4,030 kWh/yr</div>
-                <div id="kpi-generation-month" class="kpi-sub">~336 units / month</div>
-              </div>
+                    <!-- Roof Boundary -->
+                    <rect x="28" y="26" width="284" height="134" rx="3" class="bp-slab-rect"></rect>
+                    <!-- Walkway & clearance border -->
+                    <rect x="38" y="36" width="264" height="114" rx="2" class="bp-setback-rect"></rect>
 
-              <div class="kpi-item">
-                <div class="kpi-label">Annual CO&#8322; Mitigation</div>
-                <div id="kpi-co2" class="kpi-value kpi-accent-green">3.30 Tons/yr</div>
-                <div id="kpi-trees" class="kpi-sub">Equivalent to ~149 trees planted</div>
+                    <!-- Dynamic PV Panel Grid Group (populated by calculator.js) -->
+                    <g id="bp-panels-group"></g>
+                  </svg>
+                </div>
+
+                <div class="bp-svg-summary">
+                  <span id="bp-roof-area-label" class="bp-summary-item">Available Roof Space: 300 sq. ft.</span>
+                  <span id="bp-array-label" class="bp-summary-item bp-summary-accent">Recommended System Size: 3.0 kW (est. 6 panels)</span>
+                </div>
+                <p class="bp-illustrative-note">
+                  Illustrative drawing assuming a square layout (~100 sq. ft. per kW for panel spacing and walkways) because exact roof length and width are not entered.
+                </p>
               </div>
             </div>
           </div>
@@ -238,22 +372,27 @@
 
         <hr class="editorial-divider">
 
-        <!-- Interactive Chart.js Visualizations (Un-boxed editorial layout) -->
+        <!-- =======================================================
+             CHARTS SECTION
+             ======================================================= -->
         <div class="charts-split">
-          <div class="chart-block">
+          <div class="chart-block blueprint-frame">
+            <div class="panel-corner-marks" aria-hidden="true"></div>
             <div class="chart-header">
-              <h3>1 kW, 2 kW &amp; 3 kW Tier Cost vs. Subsidy</h3>
-              <p>Compare Gross Cost, PM Surya Ghar Subsidy, and Net Investment across standard residential tiers.</p>
+              <h3>System Cost Breakdown</h3>
+              <p>Compare total cost, estimated government subsidy, and your net cost across standard 1 kW, 2 kW, and 3 kW home systems.</p>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="tier-bar-chart"></canvas>
             </div>
           </div>
 
-          <div class="chart-block">
+          <div class="chart-block blueprint-frame">
+            <div class="panel-corner-marks" aria-hidden="true"></div>
             <div class="chart-header">
-              <h3>25-Year Cumulative Savings vs. Net Investment</h3>
-              <p>Visualizes the break-even payback crossover point for your recommended system.</p>
+              <h3>When Will Your Solar System Pay for Itself?</h3>
+              <p>Shows how your cumulative yearly bill savings grow over 25 years compared to your estimated cost after subsidy.</p>
+              <p class="chart-disclaimer">Simplified estimate: assumes constant electricity tariffs, steady annual generation without panel degradation, and excludes ongoing maintenance or inverter replacement costs.</p>
             </div>
             <div class="chart-canvas-wrap">
               <canvas id="payback-line-chart"></canvas>
@@ -263,27 +402,31 @@
 
         <hr class="editorial-divider">
 
-        <!-- Standard System Capacity Benchmarks Table -->
+        <!-- =======================================================
+             STANDARD BENCHMARK COMPARISON TABLE (1 kW - 3 kW)
+             ======================================================= -->
         <div class="table-block">
           <div class="table-header">
-            <h3>Standard System Capacity Benchmarks (PM Surya Ghar)</h3>
-            <p>Your closest recommended capacity tier is highlighted automatically based on your inputs.</p>
+            <h3>Standard 1 kW &ndash; 3 kW Benchmark Comparison</h3>
+            <p>
+              Reference comparison of standard PM Surya Ghar subsidy tiers (1 kW, 2 kW, and 3 kW). Your individually recommended system (<strong id="benchmark-user-kw">3.0 kW</strong>) is shown at the top and may exceed 3 kW depending on your bill and roof space.
+            </p>
           </div>
           <div class="table-scroll">
             <table class="data-table">
               <thead>
                 <tr>
-                  <th>System Tier</th>
-                  <th>Roof Space</th>
-                  <th>Total Gross Cost</th>
-                  <th>Govt. Subsidy</th>
-                  <th>Net Investment</th>
-                  <th>Est. Payback</th>
+                  <th>System Size</th>
+                  <th>Roof Space Needed</th>
+                  <th>Total Cost</th>
+                  <th>Government Subsidy</th>
+                  <th>Your Cost</th>
+                  <th>Estimated Payback</th>
                 </tr>
               </thead>
               <tbody>
                 <tr id="tier-row-1">
-                  <td><strong>1 kW System</strong> <span class="rec-tag" id="rec-tag-1">Recommended</span></td>
+                  <td><strong>1 kW System</strong> <span class="rec-tag" id="rec-tag-1">Closest Tier</span></td>
                   <td>100 sq. ft.</td>
                   <td>&#8377;58,000</td>
                   <td class="text-green">&#8377;30,000</td>
@@ -291,7 +434,7 @@
                   <td id="tier-payback-1">2.8 Years</td>
                 </tr>
                 <tr id="tier-row-2">
-                  <td><strong>2 kW System</strong> <span class="rec-tag" id="rec-tag-2">Recommended</span></td>
+                  <td><strong>2 kW System</strong> <span class="rec-tag" id="rec-tag-2">Closest Tier</span></td>
                   <td>200 sq. ft.</td>
                   <td>&#8377;1,16,000</td>
                   <td class="text-green">&#8377;60,000</td>
@@ -299,7 +442,7 @@
                   <td id="tier-payback-2">2.8 Years</td>
                 </tr>
                 <tr id="tier-row-3">
-                  <td><strong>3 kW System</strong> <span class="rec-tag" id="rec-tag-3">Recommended</span></td>
+                  <td><strong>3 kW System</strong> <span class="rec-tag" id="rec-tag-3">Closest Tier</span></td>
                   <td>300 sq. ft.</td>
                   <td>&#8377;1,74,000</td>
                   <td class="text-green">&#8377;78,000</td>
@@ -315,257 +458,294 @@
       <hr class="editorial-divider major-divider">
 
       <!-- =======================================================
-           SCROLL-DOWN SECTION: VISUAL METHODOLOGY & STICKY NOTES
+           SECONDARY EXPANDABLE DETAILS: METHODOLOGY, SOURCES, ASSUMPTIONS
            ======================================================= -->
       <section id="methodology-zone" class="editorial-section">
-        <div class="section-intro">
-          <span class="section-eyebrow">Transparency &amp; Methodology</span>
-          <h2>How Every Number Is Calculated</h2>
-          <p class="section-subtitle">
-            Each step pairs your live inputs and real-time arithmetic with an illustration of the physical or financial factor behind it.
-          </p>
+        <div class="secondary-header">
+          <h2>Methodology, Sources &amp; Assumptions</h2>
+          <p>Optional background details showing every formula, data source, and assumption used in this estimator.</p>
         </div>
 
-        <!-- Creative Sticky Notes Row -->
-        <div class="sticky-notes-grid">
-          <aside class="sticky-note sticky-tilt-left" aria-label="Solar Irradiance Note">
-            <div class="sticky-tape" aria-hidden="true"></div>
-            <h4>What Is Solar Irradiance &amp; Where Are These Numbers From?</h4>
-            <p>
-              <strong>Solar irradiance (kWh/m&sup2;/day)</strong> measures how much usable sunlight energy strikes one square meter of flat rooftop over an average day.
-              Our regional benchmarks (4.2 to 5.2 kWh/m&sup2;/day) are drawn from satellite and ground-station solar resource datasets published by
-              <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener noreferrer">NASA POWER</a>,
-              <a href="https://www.nrel.gov/grid/solar-resource/renewable-resource-data.html" target="_blank" rel="noopener noreferrer">NREL</a>, and India&rsquo;s
-              <a href="https://niwe.res.in" target="_blank" rel="noopener noreferrer">MNRE / NIWE Solar Radiation Resource Assessment</a>.
-            </p>
-          </aside>
+        <!-- Expandable 1: How is this calculated? -->
+        <details class="studio-details">
+          <summary>How is this calculated?</summary>
+          <div class="details-body">
+            <!-- Step 1 -->
+            <article class="visual-step-row">
+              <div class="step-text-col">
+                <h3>1. Monthly &amp; Daily Electricity Usage</h3>
+                <p class="step-plain-english">
+                  We divide your monthly electricity bill by your electricity rate to estimate how many kilowatt-hours (units) your home uses each month and day.
+                </p>
+                <div class="step-basis-meta">
+                  <strong>Inputs:</strong> Monthly Electricity Bill, Electricity Rate &bull;
+                  <strong>Assumptions:</strong> 30-day average month and flat per-unit rate.
+                </div>
+                <div class="formula-block">
+                  Monthly Units = Bill &divide; Tariff<br>
+                  Daily Units = Monthly Units &divide; 30
+                </div>
+                <div id="live-step-1" class="live-math-strip"></div>
+              </div>
+              <div class="step-media-col">
+                <figure class="plate-figure">
+                  <img src="assets/step-irradiance.jpg" alt="Sunlight rays hitting solar panels on an Indian rooftop illustrating solar irradiance" loading="lazy" decoding="async">
+                  <figcaption>Sunlight energy reaching rooftop solar panels (solar irradiance)</figcaption>
+                </figure>
+              </div>
+            </article>
 
-          <aside class="sticky-note sticky-tilt-right" aria-label="Sizing and Efficiency Note">
-            <div class="sticky-tape" aria-hidden="true"></div>
-            <h4>Why 100 sq. ft. per kW &amp; a 0.80 Performance Ratio?</h4>
-            <p>
-              A 1 kW array of modern mono-PERC / TOPCon panels occupies ~60&ndash;65 sq. ft. of module surface, plus tilt-row spacing to prevent self-shading and walkway access for cleaning&mdash;totalling <strong>~100 sq. ft. per kW</strong> on Indian concrete terraces.
-              The <strong>0.80 Performance Ratio</strong> conservatively deducts ~20% for Indian summer cell heat, surface dust soiling, DC cabling drop, and inverter conversion losses.
-            </p>
-          </aside>
-        </div>
+            <!-- Step 2 -->
+            <article class="visual-step-row">
+              <div class="step-text-col">
+                <h3>2. Recommended System Size (Demand vs. Roof Limit)</h3>
+                <p class="step-plain-english">
+                  Using your location&rsquo;s daily sunlight and an 80% Performance Ratio (which deducts ~20% for heat, dust, wiring, and inverter losses), we find the system size needed for your bill and limit it to what fits on your available roof space.
+                </p>
+                <div class="step-basis-meta">
+                  <strong>Inputs:</strong> Daily Units, Your Location, Available Roof Space &bull;
+                  <strong>Assumptions:</strong> 100 sq. ft. per kW; 80% Performance Ratio; rounded to 0.5 kW steps (minimum 1.0 kW).
+                </div>
+                <div class="formula-block">
+                  Daily Gen per kW = Irradiance &times; 0.80<br>
+                  Capacity Needed = Daily Units &divide; Daily Gen per kW<br>
+                  Max Roof Capacity = Available Roof Space &divide; 100<br>
+                  Recommended kW = min(Needed, Max Roof), nearest 0.5 kW (min 1.0 kW)
+                </div>
+                <div id="live-step-2" class="live-math-strip"></div>
+              </div>
+              <div class="step-media-col">
+                <figure class="plate-figure">
+                  <img src="assets/step-rooftop.jpg" alt="Aerial photograph of an Indian house rooftop with measurement arrows marking usable area" loading="lazy" decoding="async">
+                  <figcaption>Shadow-free usable roof space available for solar panels</figcaption>
+                </figure>
+              </div>
+            </article>
 
-        <!-- Step 1: Demand & Irradiance -->
-        <article class="visual-step-row">
-          <div class="step-text-col">
-            <span class="step-pill">Step 1 &bull; Demand &amp; Irradiance</span>
-            <h3>Monthly &amp; Daily Energy Demand</h3>
-            <p class="step-plain-english">
-              We divide your monthly electricity bill by your tariff rate to find how many kilowatt-hours (units) your home consumes each month and each day.
-            </p>
-            <div class="formula-block">
-              Monthly Units = Bill &divide; Tariff<br>
-              Daily Units = Monthly Units &divide; 30
-            </div>
-            <div id="live-step-1" class="live-math-strip"></div>
-          </div>
-          <div class="step-media-col">
-            <img src="assets/step-irradiance.jpg" alt="Sunlight rays hitting solar panels on an Indian rooftop illustrating solar irradiance" loading="lazy" decoding="async">
-          </div>
-        </article>
+            <!-- Step 3 -->
+            <article class="visual-step-row">
+              <div class="step-text-col">
+                <h3>3. Annual Solar Generation &amp; Electricity Bill Savings</h3>
+                <p class="step-plain-english">
+                  Your recommended system generates clean power across 365 days a year. Annual savings equal the solar units offsetting your household consumption multiplied by your electricity rate.
+                </p>
+                <div class="step-basis-meta">
+                  <strong>Inputs:</strong> Recommended System Size, Location Sunlight, Monthly Units, Electricity Rate &bull;
+                  <strong>Assumptions:</strong> Simplified estimate using constant annual generation (no panel degradation), flat electricity tariff, and savings capped at your annual usage.
+                </div>
+                <div class="formula-block">
+                  Annual Generation = Recommended kW &times; Daily Gen/kW &times; 365<br>
+                  Annual Savings = min(Annual Gen, Monthly Units &times; 12) &times; Tariff
+                </div>
+                <div id="live-step-3" class="live-math-strip"></div>
+              </div>
+              <div class="step-media-col">
+                <figure class="plate-figure">
+                  <img src="assets/step-generation.jpg" alt="Modern Indian home with rooftop solar panels in bright daylight" loading="lazy" decoding="async">
+                  <figcaption>Residential solar array generating daytime electricity</figcaption>
+                </figure>
+              </div>
+            </article>
 
-        <!-- Step 2: Rooftop Area & Sizing -->
-        <article class="visual-step-row">
-          <div class="step-text-col">
-            <span class="step-pill">Step 2 &bull; Rooftop Area &amp; Sizing</span>
-            <h3>System Sizing (Demand vs. Roof Limit)</h3>
-            <p class="step-plain-english">
-              Using your zone&rsquo;s irradiance and the 0.80 Performance Ratio, we calculate the capacity needed to match your bill and cap it to what safely fits on your shadow-free terrace.
-            </p>
-            <div class="formula-block">
-              Daily Gen per kW = Irradiance &times; 0.80<br>
-              Capacity Needed = Daily Units &divide; Daily Gen per kW<br>
-              Max Roof Capacity = Roof Area &divide; 100<br>
-              Recommended kW = min(Needed, Max Roof), nearest 0.5 kW (min 1.0 kW)
-            </div>
-            <div id="live-step-2" class="live-math-strip"></div>
-          </div>
-          <div class="step-media-col">
-            <img src="assets/step-rooftop.jpg" alt="Aerial photograph of an Indian house rooftop with measurement arrows marking usable area" loading="lazy" decoding="async">
-          </div>
-        </article>
+            <!-- Step 4 -->
+            <article class="visual-step-row">
+              <div class="step-text-col">
+                <h3>4. System Cost, Government Subsidy &amp; Payback Period</h3>
+                <p class="step-plain-english">
+                  We apply the benchmark turnkey cost (&#8377;58,000/kW), subtract the PM Surya Ghar Central Financial Assistance (CFA) subsidy slab, and divide your net cost by yearly bill savings.
+                </p>
+                <div class="step-basis-meta">
+                  <strong>Inputs:</strong> Recommended System Size, Annual Bill Savings &bull;
+                  <strong>Assumptions:</strong> Benchmark cost &#8377;58,000/kW; subsidy capped at &#8377;78,000; &#8377;10,000 minimum net cost floor. Simple payback is a simplified estimate assuming constant tariffs and generation while excluding maintenance or inverter replacement costs.
+                </div>
+                <div class="formula-block">
+                  Gross Cost = Recommended kW &times; &#8377;58,000<br>
+                  Subsidy Slabs: &#8377;30,000/kW up to 2 kW + &#8377;18,000/kW for the 3rd kW (max &#8377;78,000)<br>
+                  Net Investment = max(&#8377;10,000, Gross Cost &minus; Subsidy)<br>
+                  Payback Period = Net Investment &divide; Annual Savings
+                </div>
+                <div id="live-step-4" class="live-math-strip"></div>
+              </div>
+              <div class="step-media-col">
+                <figure class="plate-figure">
+                  <img src="assets/step-subsidy.jpg" alt="Residential rooftop solar installation and inverter representing financial return" loading="lazy" decoding="async">
+                  <figcaption>Grid-connected rooftop system and inverter hardware</figcaption>
+                </figure>
+              </div>
+            </article>
 
-        <!-- Step 3: Generation & Savings -->
-        <article class="visual-step-row">
-          <div class="step-text-col">
-            <span class="step-pill">Step 3 &bull; Generation &amp; Savings</span>
-            <h3>Annual Solar Generation &amp; Bill Savings</h3>
-            <p class="step-plain-english">
-              Your recommended system generates clean power all 365 days of the year. Annual savings equal the solar units offsetting your household consumption multiplied by your tariff.
-            </p>
-            <div class="formula-block">
-              Annual Generation = Recommended kW &times; Daily Gen/kW &times; 365<br>
-              Annual Savings = min(Annual Gen, Monthly Units &times; 12) &times; Tariff
-            </div>
-            <div id="live-step-3" class="live-math-strip"></div>
-          </div>
-          <div class="step-media-col">
-            <img src="assets/step-generation.jpg" alt="Modern Indian home with rooftop solar panels in bright daylight" loading="lazy" decoding="async">
-          </div>
-        </article>
+            <!-- Step 5 -->
+            <article class="visual-step-row">
+              <div class="step-text-col">
+                <h3>5. Carbon Emissions Avoided &amp; Tree Equivalent</h3>
+                <p class="step-plain-english">
+                  Every solar unit generated replaces electricity from India&rsquo;s grid, avoiding 0.82 kg of CO&#8322; emissions per kWh as benchmarked by the Central Electricity Authority (CEA).
+                </p>
+                <div class="step-basis-meta">
+                  <strong>Inputs:</strong> Annual Solar Generation &bull;
+                  <strong>Assumptions:</strong> CEA grid factor (0.82 kg CO&#8322;/kWh) and ~45 trees/ton equivalence.
+                </div>
+                <div class="formula-block">
+                  CO&#8322; Avoided (Tons) = (Annual Generation &times; 0.82 kg/kWh) &divide; 1000
+                </div>
+                <div id="live-step-5" class="live-math-strip"></div>
+              </div>
+              <div class="step-media-col">
+                <figure class="plate-figure">
+                  <img src="assets/step-co2.jpg" alt="Sunlit modern cityscape with rooftop solar panels under a clear blue sky representing clean emission-free power" loading="lazy" decoding="async">
+                  <figcaption>Clean rooftop power reducing grid fossil-fuel emissions</figcaption>
+                </figure>
+              </div>
+            </article>
 
-        <!-- Step 4: Cost, Subsidy & Payback -->
-        <article class="visual-step-row">
-          <div class="step-text-col">
-            <span class="step-pill">Step 4 &bull; Cost, Subsidy &amp; Payback</span>
-            <h3>PM Surya Ghar Subsidy &amp; Payback Period</h3>
-            <p class="step-plain-english">
-              We apply the benchmark turnkey cost (&#8377;58,000/kW), subtract the Central Government PM Surya Ghar subsidy slab, and divide the net investment by your yearly bill savings.
-            </p>
-            <div class="formula-block">
-              Gross Cost = Recommended kW &times; &#8377;58,000<br>
-              Subsidy Slabs: &#8377;30,000/kW up to 2 kW + &#8377;18,000/kW for the 3rd kW (max &#8377;78,000)<br>
-              Net Investment = max(&#8377;10,000, Gross Cost &minus; Subsidy)<br>
-              Payback Period = Net Investment &divide; Annual Savings
-            </div>
-            <div id="live-step-4" class="live-math-strip"></div>
+            <!-- Step 6 -->
+            <article class="score-breakdown-editorial">
+              <div class="score-breakdown-header">
+                <h3>6. Overall Solar Feasibility Score (0&ndash;100)</h3>
+                <p class="step-plain-english">
+                  Your score combines Roof Space Fit (max 35 pts), Payback Time (max 35 pts), and Bill Coverage (max 30 pts), clamped between 30 and 98.
+                </p>
+              </div>
+              <div id="live-step-6" class="live-math-strip"></div>
+            </article>
           </div>
-          <div class="step-media-col">
-            <img src="assets/step-subsidy.jpg" alt="Residential rooftop solar installation and inverter representing financial return" loading="lazy" decoding="async">
-          </div>
-        </article>
+        </details>
 
-        <!-- Step 5: CO2 Mitigation -->
-        <article class="visual-step-row">
-          <div class="step-text-col">
-            <span class="step-pill">Step 5 &bull; Environmental Impact</span>
-            <h3>Annual CO&#8322; Mitigation &amp; Tree Equivalent</h3>
-            <p class="step-plain-english">
-              Every solar unit generated replaces electricity from India&rsquo;s grid, avoiding 0.82 kg of CO&#8322; emissions per kWh as benchmarked by the Central Electricity Authority (CEA).
-            </p>
-            <div class="formula-block">
-              CO&#8322; Avoided (Tons) = (Annual Generation &times; 0.82 kg/kWh) &divide; 1000
-            </div>
-            <div id="live-step-5" class="live-math-strip"></div>
-          </div>
-          <div class="step-media-col">
-            <img src="assets/step-co2.jpg" alt="Sunlit modern cityscape with rooftop solar panels under a clear blue sky representing clean emission-free power" loading="lazy" decoding="async">
-          </div>
-        </article>
+        <!-- Expandable 2: Where do these figures come from? -->
+        <details class="studio-details">
+          <summary>Where do these figures come from?</summary>
+          <div class="details-body">
+            <div class="spec-notes-grid">
+              <aside class="spec-plate" aria-label="Solar Irradiance Data Basis">
+                <h4>What Is Solar Irradiance &amp; Where Are These Numbers From?</h4>
+                <p>
+                  <strong>Solar irradiance (kWh/m&sup2;/day)</strong> measures how much usable sunlight energy strikes one square meter of flat rooftop over an average day.
+                  Our regional benchmarks (4.2 to 5.2 kWh/m&sup2;/day) are drawn from satellite and ground-station solar resource datasets published by
+                  <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener noreferrer">NASA POWER</a>,
+                  <a href="https://www.nrel.gov/grid/solar-resource/renewable-resource-data.html" target="_blank" rel="noopener noreferrer">NREL</a>, and India&rsquo;s
+                  <a href="https://niwe.res.in" target="_blank" rel="noopener noreferrer">MNRE / NIWE Solar Radiation Resource Assessment</a>.
+                </p>
+              </aside>
 
-        <!-- Step 6: Solar Suitability Score Breakdown -->
-        <article class="score-breakdown-editorial">
-          <div class="score-breakdown-header">
-            <span class="step-pill">Step 6 &bull; Composite Feasibility Index</span>
-            <h3>Solar Suitability Score Breakdown (0&ndash;100)</h3>
-            <p class="step-plain-english">
-              Your overall score combines Roof Adequacy (max 35 pts), Payback Feasibility (max 35 pts), and Bill Offset Potential (max 30 pts), clamped between 30 and 98.
-            </p>
-          </div>
-          <div id="live-step-6" class="live-math-strip"></div>
-        </article>
-
-        <hr class="editorial-divider">
-
-        <!-- Benchmark Assumptions Table -->
-        <div class="table-block">
-          <h3 class="subsection-title">Benchmark Assumptions &amp; Engineering Constants</h3>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>Parameter / Constant</th>
-                  <th>Value Used</th>
-                  <th>Why It Is Used</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>Shadow-Free Area per kW</strong></td>
-                  <td>100 sq. ft. / kW</td>
-                  <td>Accounts for modern mono-PERC / TOPCon module dimensions plus tilt spacing and walkway clearance on Indian concrete rooftops.</td>
-                </tr>
-                <tr>
-                  <td><strong>System Performance Ratio</strong></td>
-                  <td>0.80 (80%)</td>
-                  <td>Adjusts peak-sun irradiation for real-world inverter losses, DC wiring drop, high summer ambient temperatures, and dust soiling.</td>
-                </tr>
-                <tr>
-                  <td><strong>Benchmark Turnkey Cost</strong></td>
-                  <td>&#8377;58,000 / kW</td>
-                  <td>Reflects prevailing MNRE/DISCOM residential DCR turnkey pricing including mounting structure, inverter, and net metering.</td>
-                </tr>
-                <tr>
-                  <td><strong>PM Surya Ghar Subsidy Caps</strong></td>
-                  <td>&#8377;30,000 (&le;1 kW), &#8377;60,000 (&le;2 kW), &#8377;78,000 (&gt;2 kW)</td>
-                  <td>Central Financial Assistance (CFA) residential rooftop solar subsidy slabs under the PM Surya Ghar: Muft Bijli Yojana scheme.</td>
-                </tr>
-                <tr>
-                  <td><strong>Grid Emission Factor</strong></td>
-                  <td>0.82 kg CO&#8322; / kWh</td>
-                  <td>Weighted average grid CO&#8322; emission factor published by the Central Electricity Authority (CEA) for India&rsquo;s power grid.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <hr class="editorial-divider">
-
-        <!-- References & Official Data Sources -->
-        <div class="references-section">
-          <h3 class="subsection-title">References &amp; Official Data Sources</h3>
-          <div class="references-grid">
-            <div class="ref-column">
-              <h4>Government &amp; Solar Resource Portals</h4>
-              <ul class="ref-list">
-                <li>
-                  <strong>PM Surya Ghar: Muft Bijli Yojana</strong> &mdash; National Portal for Rooftop Solar Subsidies<br>
-                  <a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener noreferrer">https://pmsuryaghar.gov.in</a>
-                </li>
-                <li>
-                  <strong>Central Electricity Authority (CEA)</strong> &mdash; CO&#8322; Baseline Database for the Indian Power Sector<br>
-                  <a href="https://cea.nic.in" target="_blank" rel="noopener noreferrer">https://cea.nic.in</a>
-                </li>
-                <li>
-                  <strong>Ministry of New and Renewable Energy (MNRE)</strong> &mdash; Grid-Connected Rooftop Solar Guidelines<br>
-                  <a href="https://mnre.gov.in" target="_blank" rel="noopener noreferrer">https://mnre.gov.in</a>
-                </li>
-                <li>
-                  <strong>NASA POWER &amp; NIWE</strong> &mdash; Solar Radiation Resource Datasets<br>
-                  <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener noreferrer">https://power.larc.nasa.gov</a> &bull;
-                  <a href="https://niwe.res.in" target="_blank" rel="noopener noreferrer">https://niwe.res.in</a>
-                </li>
-              </ul>
+              <aside class="spec-plate" aria-label="Sizing and Performance Ratio Basis">
+                <h4>Why 100 sq. ft. per kW &amp; an 80% Performance Ratio?</h4>
+                <p>
+                  A 1 kW array of modern mono-PERC / TOPCon panels occupies ~60&ndash;65 sq. ft. of module surface, plus tilt-row spacing to prevent self-shading and walkway access for cleaning&mdash;totalling <strong>~100 sq. ft. per kW</strong> on Indian concrete terraces.
+                  The <strong>80% Performance Ratio (0.80)</strong> conservatively deducts ~20% for Indian summer cell heat, surface dust soiling, DC cabling drop, and inverter conversion losses.
+                </p>
+              </aside>
             </div>
 
-            <div class="ref-column">
-              <h4>Academic Research References</h4>
-              <ul class="ref-list">
-                <li>
-                  [1] Dehwah, A. H. A., Asif, M., Budaiwi, I. M., &amp; Alshibani, A. (2020). Techno-Economic Assessment of Rooftop PV Systems in Residential Buildings in Hot&ndash;Humid Climates. <em>Sustainability</em>, 12(23), 10060.
-                  <a href="https://doi.org/10.3390/su122310060" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/su122310060</a>
-                </li>
-                <li>
-                  [2] Iqbal, S., et al. (2022). Feasibility Study and Deployment of Solar Photovoltaic System to Enhance Energy Economics. <em>IEEE Access</em>, 10, 5440&ndash;5455.
-                  <a href="https://doi.org/10.1109/access.2022.3140723" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/access.2022.3140723</a>
-                </li>
-                <li>
-                  [3] Aldahmashi, N., Khan, Y., &amp; Alamoud, A. (2021). Techno-Economic Analysis of Grid-connected Rooftop Solar PV Systems in Saudi Arabia. <em>2021 IEEE 48th PVSC</em>, 2217&ndash;2221.
-                  <a href="https://doi.org/10.1109/pvsc43889.2021.9518688" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/pvsc43889.2021.9518688</a>
-                </li>
-                <li>
-                  [4] Zhu, X., Lv, Y., Bi, J., Jiang, M., Su, Y., &amp; Du, T. (2023). Techno-Economic Analysis of Rooftop Photovoltaic System under Different Scenarios in China University Campuses. <em>Energies</em>, 16(7), 3123.
-                  <a href="https://doi.org/10.3390/en16073123" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/en16073123</a>
-                </li>
-              </ul>
+            <div class="references-grid">
+              <div class="ref-column">
+                <h4>Government &amp; Solar Resource Portals</h4>
+                <ul class="ref-list">
+                  <li>
+                    <strong>PM Surya Ghar: Muft Bijli Yojana</strong> &mdash; National Portal for Rooftop Solar Subsidies<br>
+                    <a href="https://pmsuryaghar.gov.in" target="_blank" rel="noopener noreferrer">https://pmsuryaghar.gov.in</a>
+                  </li>
+                  <li>
+                    <strong>Central Electricity Authority (CEA)</strong> &mdash; CO&#8322; Baseline Database for the Indian Power Sector<br>
+                    <a href="https://cea.nic.in" target="_blank" rel="noopener noreferrer">https://cea.nic.in</a>
+                  </li>
+                  <li>
+                    <strong>Ministry of New and Renewable Energy (MNRE)</strong> &mdash; Grid-Connected Rooftop Solar Guidelines<br>
+                    <a href="https://mnre.gov.in" target="_blank" rel="noopener noreferrer">https://mnre.gov.in</a>
+                  </li>
+                  <li>
+                    <strong>NASA POWER &amp; NIWE</strong> &mdash; Solar Radiation Resource Datasets<br>
+                    <a href="https://power.larc.nasa.gov" target="_blank" rel="noopener noreferrer">https://power.larc.nasa.gov</a> &bull;
+                    <a href="https://niwe.res.in" target="_blank" rel="noopener noreferrer">https://niwe.res.in</a>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="ref-column">
+                <h4>Academic Research References</h4>
+                <ul class="ref-list">
+                  <li>
+                    [1] Dehwah, A. H. A., Asif, M., Budaiwi, I. M., &amp; Alshibani, A. (2020). Techno-Economic Assessment of Rooftop PV Systems in Residential Buildings in Hot&ndash;Humid Climates. <em>Sustainability</em>, 12(23), 10060.
+                    <a href="https://doi.org/10.3390/su122310060" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/su122310060</a>
+                  </li>
+                  <li>
+                    [2] Iqbal, S., et al. (2022). Feasibility Study and Deployment of Solar Photovoltaic System to Enhance Energy Economics. <em>IEEE Access</em>, 10, 5440&ndash;5455.
+                    <a href="https://doi.org/10.1109/access.2022.3140723" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/access.2022.3140723</a>
+                  </li>
+                  <li>
+                    [3] Aldahmashi, N., Khan, Y., &amp; Alamoud, A. (2021). Techno-Economic Analysis of Grid-connected Rooftop Solar PV Systems in Saudi Arabia. <em>2021 IEEE 48th PVSC</em>, 2217&ndash;2221.
+                    <a href="https://doi.org/10.1109/pvsc43889.2021.9518688" target="_blank" rel="noopener noreferrer">https://doi.org/10.1109/pvsc43889.2021.9518688</a>
+                  </li>
+                  <li>
+                    [4] Zhu, X., Lv, Y., Bi, J., Jiang, M., Su, Y., &amp; Du, T. (2023). Techno-Economic Analysis of Rooftop Photovoltaic System under Different Scenarios in China University Campuses. <em>Energies</em>, 16(7), 3123.
+                    <a href="https://doi.org/10.3390/en16073123" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/en16073123</a>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <!-- Footer Credits -->
+        <!-- Expandable 3: Technical assumptions and limitations -->
+        <details class="studio-details">
+          <summary>Technical assumptions and limitations</summary>
+          <div class="details-body">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Parameter / Constant</th>
+                    <th>Value Used</th>
+                    <th>Why It Is Used</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Shadow-Free Area per kW</strong></td>
+                    <td>100 sq. ft. / kW</td>
+                    <td>Accounts for modern mono-PERC / TOPCon module dimensions plus tilt spacing and walkway clearance on Indian concrete rooftops.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>System Performance Ratio</strong></td>
+                    <td>80% (0.80)</td>
+                    <td>Adjusts peak-sun irradiation for real-world inverter losses, DC wiring drop, high summer ambient temperatures, and dust soiling.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Benchmark Turnkey Cost</strong></td>
+                    <td>&#8377;58,000 / kW</td>
+                    <td>Reflects prevailing MNRE/DISCOM residential DCR turnkey pricing including mounting structure, inverter, and net metering.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>PM Surya Ghar Subsidy Caps</strong></td>
+                    <td>&#8377;30,000 (&le;1 kW), &#8377;60,000 (&le;2 kW), &#8377;78,000 (&gt;2 kW)</td>
+                    <td>Central Financial Assistance (CFA) residential rooftop solar subsidy slabs under the PM Surya Ghar: Muft Bijli Yojana scheme.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Grid Emission Factor</strong></td>
+                    <td>0.82 kg CO&#8322; / kWh</td>
+                    <td>Weighted average grid CO&#8322; emission factor published by the Central Electricity Authority (CEA) for India&rsquo;s power grid.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="assumptions-disclaimer">
+              <strong>Estimator Limitations:</strong> Results are pre-feasibility estimates using flat per-unit tariffs, constant annual solar output, and simple payback without inflation, panel degradation, or maintenance costs. Government subsidy eligibility depends on PM Surya Ghar scheme rules, domestic grid-connected registration, and DCR module compliance. Always confirm final system sizing and roof suitability via an on-site installer and local DISCOM inspection.
+            </p>
+          </div>
+        </details>
+
+        <!-- Project Credits -->
         <footer class="dashboard-footer">
+          <span class="footer-mark">Project Team &amp; Guidance</span>
           <p>Team: Bharat Gupta, Atharv Gupta, Tejasva Pratap Singh, Adhyayan Upamannyu | Guide: Mr. Abhinav R B.</p>
         </footer>
       </section>
 
     </main>
   </section>
+
+  <!-- Three.js and Vanta.js DOTS via CDN (Three.js must load before Vanta) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.dots.min.js"></script>
 
   <!-- Separate vanilla JS modules -->
   <script src="welcome.js"></script>

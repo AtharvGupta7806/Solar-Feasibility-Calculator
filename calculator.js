@@ -62,6 +62,7 @@
   // Chart.js instances
   var tierBarChart = null;
   var paybackLineChart = null;
+  var isThemeTransitioning = false;
 
   // Format a number in Indian Rupee grouping (e.g. ₹1,74,000)
   function formatRupees(amount) {
@@ -92,12 +93,14 @@
 
     document.body.setAttribute("data-theme", safeTheme);
 
-    if (safeTheme === "dark") {
-      themeIconEl.innerHTML = "&#9728;"; // Sun icon to switch back to Light
-      themeLabelEl.textContent = "Light";
-    } else {
-      themeIconEl.innerHTML = "&#9790;"; // Moon icon to switch to Dark
-      themeLabelEl.textContent = "Dark";
+    if (themeIconEl && themeLabelEl) {
+      if (safeTheme === "dark") {
+        themeIconEl.innerHTML = "&#9728;"; // Sun icon to switch back to Light
+        themeLabelEl.textContent = "Light";
+      } else {
+        themeIconEl.innerHTML = "&#9790;"; // Moon icon to switch to Dark
+        themeLabelEl.textContent = "Dark";
+      }
     }
 
     try {
@@ -109,41 +112,214 @@
     updateChartThemeColors(safeTheme);
   }
 
-  // Load saved Light/Dark preference on startup
+  // Load saved Light/Dark preference on startup (defaults to dark charcoal studio)
   function initializeTheme() {
-    var savedTheme = "light";
+    var savedTheme = "dark";
     try {
       var stored = window.localStorage.getItem(THEME_STORAGE_KEY);
       if (stored === "dark" || stored === "light") {
         savedTheme = stored;
       }
     } catch (err) {
-      savedTheme = "light";
+      savedTheme = "dark";
     }
     applyTheme(savedTheme);
   }
 
-  // Toggle between Light and Dark mode
-  function toggleTheme() {
-    var current = document.body.getAttribute("data-theme");
-    if (current === "dark") {
-      applyTheme("light");
+  // Check if the user prefers reduced motion
+  function prefersReducedMotion() {
+    return Boolean(
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  // Generate organic liquid-ink clip-path keyframes expanding from (originX, originY)
+  function buildOrganicInkKeyframes(originX, originY, maxRadius) {
+    var keyframes = [];
+    var stepCount = 30;
+    var vertexCount = 144;
+    var step;
+    var i;
+
+    for (step = 0; step <= stepCount; step++) {
+      var t = step / stepCount;
+      var eased = 1 - Math.pow(1 - t, 2.35);
+      var baseR = Math.max(2, maxRadius * 1.18 * eased);
+
+      // Smoothly ramp organic ink lobes in and taper them cleanly to 0 at completion
+      var env;
+      if (t < 0.12) {
+        env = t / 0.12;
+      } else if (t > 0.84) {
+        env = Math.max(0, (1 - t) / 0.16);
+      } else {
+        env = 1;
+      }
+
+      var points = [];
+      for (i = 0; i < vertexCount; i++) {
+        var theta = (i / vertexCount) * Math.PI * 2;
+        var wave =
+          0.19 * Math.sin(3 * theta + 0.85 + t * 2.4) +
+          0.13 * Math.cos(5 * theta - 1.15 - t * 3.1) +
+          0.08 * Math.sin(7 * theta + 2.25 + t * 3.8) +
+          0.04 * Math.cos(11 * theta + 0.40 - t * 2.7);
+        var radius = baseR * (1 + env * wave);
+        var px = originX + Math.cos(theta) * radius;
+        var py = originY + Math.sin(theta) * radius;
+        points.push(px.toFixed(1) + "px " + py.toFixed(1) + "px");
+      }
+
+      keyframes.push({
+        clipPath: "polygon(" + points.join(",") + ")",
+        offset: t
+      });
+    }
+
+    return keyframes;
+  }
+
+  // Fallback organic ink transition for browsers without View Transitions API
+  function runFallbackInkTransition(nextTheme, originX, originY, maxRadius) {
+    var overlay = document.createElement("div");
+    var inkColor = nextTheme === "dark" ? "#1c1b1a" : "#f4efe6";
+    var keyframes = buildOrganicInkKeyframes(originX, originY, maxRadius);
+    var switched = false;
+
+    overlay.className = "theme-ink-fallback";
+    overlay.style.backgroundColor = inkColor;
+    overlay.style.clipPath = keyframes[0].clipPath;
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.appendChild(overlay);
+
+    var switchTimer = window.setTimeout(function () {
+      if (!switched) {
+        switched = true;
+        applyTheme(nextTheme);
+      }
+    }, 760);
+
+    if (typeof overlay.animate === "function") {
+      var anim = overlay.animate(keyframes, {
+        duration: 950,
+        easing: "cubic-bezier(0.22, 0.82, 0.32, 1)",
+        fill: "forwards"
+      });
+      anim.onfinish = function () {
+        window.clearTimeout(switchTimer);
+        if (!switched) {
+          switched = true;
+          applyTheme(nextTheme);
+        }
+        var fadeOut = overlay.animate(
+          [{ opacity: 1 }, { opacity: 0 }],
+          { duration: 180, easing: "ease-out", fill: "forwards" }
+        );
+        fadeOut.onfinish = function () {
+          if (overlay.parentNode) {
+            overlay.parentNode.removeChild(overlay);
+          }
+          isThemeTransitioning = false;
+        };
+      };
     } else {
-      applyTheme("dark");
+      window.clearTimeout(switchTimer);
+      applyTheme(nextTheme);
+      if (overlay.parentNode) {
+        overlay.parentNode.removeChild(overlay);
+      }
+      isThemeTransitioning = false;
     }
   }
 
-  // Get Chart.js label/grid colors for the active theme
+  // Toggle between Light and Dark mode with an organic liquid-ink spread from the toggle button
+  function toggleTheme() {
+    if (isThemeTransitioning) {
+      return;
+    }
+
+    var current = document.body.getAttribute("data-theme");
+    var nextTheme = current === "dark" ? "light" : "dark";
+
+    if (prefersReducedMotion()) {
+      applyTheme(nextTheme);
+      return;
+    }
+
+    var originX = window.innerWidth - 48;
+    var originY = 30;
+    if (themeToggleBtn) {
+      var rect = themeToggleBtn.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
+        originX = rect.left + rect.width / 2;
+        originY = rect.top + rect.height / 2;
+      }
+    }
+
+    var maxX = Math.max(originX, window.innerWidth - originX);
+    var maxY = Math.max(originY, window.innerHeight - originY);
+    var maxRadius = Math.hypot(maxX, maxY);
+
+    isThemeTransitioning = true;
+
+    if (typeof document.startViewTransition === "function") {
+      var transition;
+      try {
+        transition = document.startViewTransition(function () {
+          applyTheme(nextTheme);
+        });
+      } catch (err) {
+        isThemeTransitioning = false;
+        applyTheme(nextTheme);
+        return;
+      }
+
+      var keyframes = buildOrganicInkKeyframes(originX, originY, maxRadius);
+      var safetyTimer = window.setTimeout(function () {
+        isThemeTransitioning = false;
+      }, 1300);
+
+      transition.ready.then(function () {
+        try {
+          document.documentElement.animate(keyframes, {
+            duration: 980,
+            easing: "linear",
+            fill: "forwards",
+            pseudoElement: "::view-transition-new(root)"
+          });
+        } catch (animErr) {
+          // Ignore pseudo-element animation errors on partial implementations
+        }
+      }).catch(function () {
+        // Ignore transition readiness errors
+      });
+
+      transition.finished.then(function () {
+        window.clearTimeout(safetyTimer);
+        isThemeTransitioning = false;
+      }, function () {
+        window.clearTimeout(safetyTimer);
+        isThemeTransitioning = false;
+      });
+    } else {
+      runFallbackInkTransition(nextTheme, originX, originY, maxRadius);
+    }
+  }
+
+  // Get Chart.js label/grid colors for the active architectural theme
   function getChartColors(themeName) {
     if (themeName === "dark") {
       return {
-        textColor: "#cbd5e1",
-        gridColor: "rgba(148, 163, 184, 0.14)"
+        textColor: "#d6d0c4",
+        gridColor: "rgba(245, 242, 235, 0.09)",
+        netLineColor: "#e7e2d8"
       };
     }
     return {
-      textColor: "#475569",
-      gridColor: "rgba(15, 23, 42, 0.08)"
+      textColor: "#44403c",
+      gridColor: "rgba(28, 25, 23, 0.09)",
+      netLineColor: "#44403c"
     };
   }
 
@@ -153,6 +329,10 @@
     var charts = [tierBarChart, paybackLineChart];
     var i;
 
+    if (paybackLineChart !== null && paybackLineChart.data && paybackLineChart.data.datasets[1]) {
+      paybackLineChart.data.datasets[1].borderColor = colors.netLineColor;
+    }
+
     for (i = 0; i < charts.length; i++) {
       var chart = charts[i];
       if (chart !== null) {
@@ -161,7 +341,7 @@
         chart.options.scales.y.ticks.color = colors.textColor;
         chart.options.scales.x.grid.color = colors.gridColor;
         chart.options.scales.y.grid.color = colors.gridColor;
-        chart.update();
+        chart.update("none");
       }
     }
   }
@@ -189,6 +369,7 @@
     var maxRoofCapacity = roofArea / SQFT_PER_KW;
     var maxRoofKw = Math.floor(maxRoofCapacity * 2) / 2;
     var roundedNeededKw = Math.round(capacityNeeded * 2) / 2;
+    var hasInsufficientRoof = roofArea < SQFT_PER_KW;
     var recommendedKw = Math.min(roundedNeededKw, maxRoofKw);
     if (recommendedKw < 1.0) {
       recommendedKw = 1.0;
@@ -237,6 +418,9 @@
 
     var rawScore = roofPoints + paybackPoints + offsetPoints;
     var finalScore = Math.round(clampNumber(rawScore, 30, 98));
+    if (hasInsufficientRoof) {
+      finalScore = Math.min(finalScore, Math.round(clampNumber(30 + roofRatio * 19, 30, 49)));
+    }
 
     return {
       bill: bill,
@@ -248,6 +432,7 @@
       dailyGenPerKw: dailyGenPerKw,
       capacityNeeded: capacityNeeded,
       maxRoofCapacity: maxRoofCapacity,
+      hasInsufficientRoof: hasInsufficientRoof,
       recommendedKw: recommendedKw,
       requiredRoofArea: requiredRoofArea,
       annualGeneration: annualGeneration,
@@ -282,6 +467,16 @@
 
     scoreBadgeEl.classList.remove("status-high", "status-medium", "status-low");
 
+    if (results.hasInsufficientRoof) {
+      scoreBadgeEl.textContent = "Insufficient Roof";
+      scoreBadgeEl.classList.add("status-low");
+      scoreRingProgress.style.stroke = "#ef4444";
+      scoreRecommendationEl.textContent =
+        "Not feasible as entered: your available roof space (" + Math.round(results.roofArea).toLocaleString("en-IN") +
+        " sq. ft.) is below the ~100 sq. ft. minimum needed for a 1.0 kW system. Expand shade-free space or consult an installer about high-efficiency or elevated mounting.";
+      return;
+    }
+
     if (score >= 75) {
       scoreBadgeEl.textContent = "Highly Suitable";
       scoreBadgeEl.classList.add("status-high");
@@ -296,10 +491,7 @@
       scoreRingProgress.style.stroke = "#ef4444";
     }
 
-    if (results.roofArea < 100) {
-      scoreRecommendationEl.textContent =
-        "Your usable roof area is under 100 sq. ft. (minimum for 1 kW); consider high-efficiency modules or elevated mounting.";
-    } else if (score >= 75) {
+    if (score >= 75) {
       scoreRecommendationEl.textContent =
         "Strong match: a " + results.recommendedKw.toFixed(1) + " kW system offsets most of your bill and recovers its net cost in " +
         results.paybackYears.toFixed(1) + " years.";
@@ -314,11 +506,28 @@
 
   // Update the 6 editorial KPI metrics
   function updateKpiMetrics(results) {
-    kpiCapacityEl.textContent = results.recommendedKw.toFixed(1) + " kW";
-    kpiCapacitySubEl.textContent = "Requires ~" + Math.round(results.requiredRoofArea) + " sq. ft. roof space";
+    var roofWarningEl = document.getElementById("roof-insufficient-warning");
+    if (roofWarningEl) {
+      roofWarningEl.hidden = !results.hasInsufficientRoof;
+      if (results.hasInsufficientRoof) {
+        roofWarningEl.innerHTML =
+          "<strong>Insufficient Roof Space:</strong> A standard minimum 1.0 kW solar system requires ~100 sq. ft. (at 100 sq. ft./kW), which exceeds your entered " +
+          Math.round(results.roofArea).toLocaleString("en-IN") +
+          " sq. ft. Cost and savings figures below reflect a 1.0 kW reference system only if additional shade-free space is available.";
+      }
+    }
+
+    if (results.hasInsufficientRoof) {
+      kpiCapacityEl.textContent = "Below 1.0 kW Min.";
+      kpiCapacitySubEl.textContent =
+        "Minimum 1.0 kW system needs ~100 sq. ft. (" + Math.round(results.roofArea).toLocaleString("en-IN") + " sq. ft. entered)";
+    } else {
+      kpiCapacityEl.textContent = results.recommendedKw.toFixed(1) + " kW";
+      kpiCapacitySubEl.textContent = "Requires ~" + Math.round(results.requiredRoofArea).toLocaleString("en-IN") + " sq. ft. of roof space";
+    }
 
     kpiSubsidyEl.textContent = formatRupees(results.subsidy);
-    kpiNetCostEl.textContent = "Net Investment: " + formatRupees(results.netInvestment);
+    kpiNetCostEl.textContent = formatRupees(results.netInvestment);
 
     kpiSavingsEl.textContent = formatRupees(results.annualSavings) + "/yr";
     kpiSavingsMonthEl.textContent = "Approx. " + formatRupees(results.monthlySavings) + " / month";
@@ -369,6 +578,13 @@
     if (activeRow) {
       activeRow.classList.add("tier-recommended");
     }
+
+    var benchmarkUserKw = document.getElementById("benchmark-user-kw");
+    if (benchmarkUserKw) {
+      benchmarkUserKw.textContent = results.hasInsufficientRoof
+        ? "below 1.0 kW min."
+        : results.recommendedKw.toFixed(1) + " kW";
+    }
   }
 
   // Initialize or update both Chart.js visualizations
@@ -391,20 +607,20 @@
             {
               label: "Gross Cost (\u20B9)",
               data: [58000, 116000, 174000],
-              backgroundColor: "#94a3b8",
-              borderRadius: 6
+              backgroundColor: "#78716c",
+              borderRadius: 3
             },
             {
               label: "PM Surya Ghar Subsidy (\u20B9)",
               data: [30000, 60000, 78000],
-              backgroundColor: "#10b981",
-              borderRadius: 6
+              backgroundColor: "#22c55e",
+              borderRadius: 3
             },
             {
               label: "Net Investment (\u20B9)",
               data: [28000, 56000, 96000],
-              backgroundColor: "#0284c7",
-              borderRadius: 6
+              backgroundColor: "#ff8820",
+              borderRadius: 3
             }
           ]
         },
@@ -458,8 +674,8 @@
             {
               label: "Cumulative Savings (\u20B9)",
               data: cumulativeSavingsSeries,
-              borderColor: "#10b981",
-              backgroundColor: "rgba(16, 185, 129, 0.14)",
+              borderColor: "#ff8820",
+              backgroundColor: "rgba(255, 136, 32, 0.16)",
               fill: true,
               tension: 0.2,
               pointRadius: 2
@@ -467,7 +683,7 @@
             {
               label: "Net Investment (\u20B9)",
               data: netInvestmentSeries,
-              borderColor: "#ef4444",
+              borderColor: colors.netLineColor,
               borderDash: [6, 6],
               fill: false,
               pointRadius: 0
@@ -534,9 +750,11 @@
       r.dailyGenPerKw.toFixed(2) + " kWh/day</strong><br>" +
       "Capacity Needed = " + r.dailyUnits.toFixed(2) + " &divide; " + r.dailyGenPerKw.toFixed(2) +
       " = <strong>" + r.capacityNeeded.toFixed(2) + " kW</strong> &bull; Max Roof Capacity = " +
-      r.roofArea + " &divide; 100 = <strong>" + r.maxRoofCapacity.toFixed(2) + " kW</strong><br>" +
-      "Recommended Capacity = <strong>" + r.recommendedKw.toFixed(1) + " kW</strong> (" +
-      Math.round(r.requiredRoofArea) + " sq. ft.)";
+      Math.round(r.roofArea).toLocaleString("en-IN") + " &divide; 100 = <strong>" + r.maxRoofCapacity.toFixed(2) + " kW</strong><br>" +
+      (r.hasInsufficientRoof
+        ? "Status = <strong>Insufficient Roof Space</strong> (&lt; 100 sq. ft. required for 1.0 kW minimum; 1.0 kW shown as reference only)"
+        : "Recommended Capacity = <strong>" + r.recommendedKw.toFixed(1) + " kW</strong> (" +
+          Math.round(r.requiredRoofArea).toLocaleString("en-IN") + " sq. ft. usable roof)");
 
     liveStep3El.innerHTML =
       "Annual Gen = " + r.recommendedKw.toFixed(1) + " &times; " + r.dailyGenPerKw.toFixed(2) +
@@ -565,7 +783,149 @@
       "Roof Adequacy: <strong>" + r.roofPoints + " / 35 pts</strong> &nbsp;|&nbsp; " +
       "Payback Feasibility: <strong>" + r.paybackPoints + " / 35 pts</strong> &nbsp;|&nbsp; " +
       "Bill Offset Potential: <strong>" + r.offsetPoints + " / 30 pts</strong> &nbsp;|&nbsp; " +
-      "Final Suitability Score (clamped 30&ndash;98): <strong>" + r.finalScore + " / 100</strong>";
+      "Final Suitability Score" +
+      (r.hasInsufficientRoof ? " (capped &lt; 50 due to &lt; 100 sq. ft. roof)" : " (clamped 30&ndash;98)") +
+      ": <strong>" + r.finalScore + " / 100</strong>";
+  }
+
+  // Update architectural measurement graphics & dynamic SVG rooftop blueprint
+  function updateArchitecturalVisuals(r) {
+    // Roof utilization bar
+    var rawUtilPct = r.roofArea > 0 ? (r.requiredRoofArea / r.roofArea) * 100 : 100;
+    var clampedUtilPct = clampNumber(rawUtilPct, 0, 100);
+    var roofUtilBar = document.getElementById("roof-util-bar");
+    var roofUtilPctText = document.getElementById("roof-util-pct-text");
+    var bpUtilLabel = document.getElementById("bp-utilization-label");
+    if (roofUtilBar) {
+      roofUtilBar.style.width = clampedUtilPct.toFixed(1) + "%";
+    }
+    if (roofUtilPctText) {
+      roofUtilPctText.textContent = rawUtilPct > 100 ? "100%+ (Tight)" : Math.round(rawUtilPct) + "%";
+    }
+    if (bpUtilLabel) {
+      bpUtilLabel.textContent = r.hasInsufficientRoof
+        ? "Insufficient (needs 100 sq. ft.)"
+        : (rawUtilPct > 100
+          ? "Needs ~" + Math.round(r.requiredRoofArea).toLocaleString("en-IN") + " sq. ft."
+          : Math.round(rawUtilPct) + "% of space used");
+    }
+
+    // Gross Cost split ruler (Subsidy vs Net Investment)
+    var splitTotal = r.subsidy + r.netInvestment;
+    var subPct = splitTotal > 0 ? (r.subsidy / splitTotal) * 100 : 0;
+    var netPct = 100 - subPct;
+    var rulerSubBar = document.getElementById("ruler-subsidy-bar");
+    var rulerNetBar = document.getElementById("ruler-net-bar");
+    var rulerGrossLabel = document.getElementById("ruler-gross-label");
+    var rulerSubPct = document.getElementById("ruler-subsidy-pct");
+    var rulerNetPct = document.getElementById("ruler-net-pct");
+    if (rulerSubBar) {
+      rulerSubBar.style.width = subPct.toFixed(1) + "%";
+    }
+    if (rulerNetBar) {
+      rulerNetBar.style.width = netPct.toFixed(1) + "%";
+    }
+    if (rulerGrossLabel) {
+      rulerGrossLabel.textContent = formatRupees(r.grossCost);
+    }
+    if (rulerSubPct) {
+      rulerSubPct.textContent = "Subsidy " + Math.round(subPct) + "%";
+    }
+    if (rulerNetPct) {
+      rulerNetPct.textContent = "Your cost " + Math.round(netPct) + "%";
+    }
+
+    // Bill offset mini-scale
+    var offsetPct = r.annualDemandUnits > 0
+      ? clampNumber((r.usableAnnualUnits / r.annualDemandUnits) * 100, 0, 100)
+      : 0;
+    var billOffsetBar = document.getElementById("bill-offset-bar");
+    var billOffsetLabel = document.getElementById("bill-offset-label");
+    if (billOffsetBar) {
+      billOffsetBar.style.width = offsetPct.toFixed(1) + "%";
+    }
+    if (billOffsetLabel) {
+      billOffsetLabel.textContent = "Covers ~" + Math.round(offsetPct) + "% of annual usage";
+    }
+
+    // 25-year payback horizon marker
+    var paybackPct = clampNumber((r.paybackYears / 25) * 100, 2, 98);
+    var paybackMarker = document.getElementById("payback-marker");
+    var paybackMarkerLabel = document.getElementById("payback-marker-label");
+    if (paybackMarker) {
+      paybackMarker.style.left = paybackPct.toFixed(1) + "%";
+    }
+    if (paybackMarkerLabel) {
+      paybackMarkerLabel.textContent = "Yr " + r.paybackYears.toFixed(1);
+    }
+
+    // Simplified illustrative rooftop panel diagram
+    var bpDimW = document.getElementById("bp-roof-dim-w");
+    var bpAreaLabel = document.getElementById("bp-roof-area-label");
+    var bpArrayLabel = document.getElementById("bp-array-label");
+    var bpPanelsGroup = document.getElementById("bp-panels-group");
+
+    var sideFt = Math.sqrt(r.roofArea);
+    var moduleCount = Math.max(2, Math.round(r.recommendedKw * 2));
+
+    if (bpDimW) {
+      bpDimW.textContent = "Available Roof Space (~" + sideFt.toFixed(1) + " ft \u00D7 " + sideFt.toFixed(1) + " ft)";
+    }
+    if (bpAreaLabel) {
+      bpAreaLabel.textContent = "Available Roof Space: " + Math.round(r.roofArea).toLocaleString("en-IN") + " sq. ft.";
+    }
+    if (bpArrayLabel) {
+      bpArrayLabel.textContent = r.hasInsufficientRoof
+        ? "1.0 kW min. (est. 2 panels) needs ~100 sq. ft. — exceeds " + Math.round(r.roofArea).toLocaleString("en-IN") + " sq. ft."
+        : "Recommended System Size: " + r.recommendedKw.toFixed(1) + " kW (est. " + moduleCount + " panels)";
+    }
+
+    if (bpPanelsGroup) {
+      var svgNs = "http://www.w3.org/2000/svg";
+      while (bpPanelsGroup.firstChild) {
+        bpPanelsGroup.removeChild(bpPanelsGroup.firstChild);
+      }
+
+      var innerX = 44;
+      var innerY = 42;
+      var innerW = 252;
+      var innerH = 102;
+      var cols = Math.min(8, Math.max(2, Math.ceil(Math.sqrt(moduleCount * 1.8))));
+      var rows = Math.ceil(moduleCount / cols);
+      var gap = 4;
+      var areaScale = Math.sqrt(clampNumber(r.requiredRoofArea / Math.max(100, r.roofArea), 0.22, 1));
+      var usableW = innerW * areaScale;
+      var usableH = innerH * areaScale;
+      var startX = innerX + (innerW - usableW) / 2;
+      var startY = innerY + (innerH - usableH) / 2;
+      var cellW = Math.max(8, (usableW - gap * (cols - 1)) / cols);
+      var cellH = Math.max(6, (usableH - gap * (rows - 1)) / rows);
+
+      var idx;
+      for (idx = 0; idx < moduleCount; idx++) {
+        var rowIdx = Math.floor(idx / cols);
+        var colIdx = idx % cols;
+        var px = startX + colIdx * (cellW + gap);
+        var py = startY + rowIdx * (cellH + gap);
+
+        var rect = document.createElementNS(svgNs, "rect");
+        rect.setAttribute("x", px.toFixed(1));
+        rect.setAttribute("y", py.toFixed(1));
+        rect.setAttribute("width", cellW.toFixed(1));
+        rect.setAttribute("height", cellH.toFixed(1));
+        rect.setAttribute("rx", "1.5");
+        rect.setAttribute("class", "bp-pv-module");
+        bpPanelsGroup.appendChild(rect);
+
+        var midLine = document.createElementNS(svgNs, "line");
+        midLine.setAttribute("x1", (px + cellW / 2).toFixed(1));
+        midLine.setAttribute("y1", py.toFixed(1));
+        midLine.setAttribute("x2", (px + cellW / 2).toFixed(1));
+        midLine.setAttribute("y2", (py + cellH).toFixed(1));
+        midLine.setAttribute("class", "bp-pv-gridline");
+        bpPanelsGroup.appendChild(midLine);
+      }
+    }
   }
 
   // Read inputs, calculate results, and refresh the entire dashboard
@@ -582,6 +942,7 @@
     updateBenchmarksTable(results);
     updateCharts(results);
     updateLiveMethodology(results);
+    updateArchitecturalVisuals(results);
   }
 
   // Bind synchronized number + slider input pairs
