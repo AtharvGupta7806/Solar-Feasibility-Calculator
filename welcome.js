@@ -1,7 +1,7 @@
 /* =====================================================================
    welcome.js
    Handles:
-   1. Dual-video crossfade loop for assets/intro.mp4
+   1. Vanta.js DOTS interactive WebGL background on #welcome-view
    2. Interactive circular mouse spotlight (--mouse-x, --mouse-y)
    3. Clean 0.4s fade transition between View 1 and View 2
    ===================================================================== */
@@ -14,107 +14,77 @@
   var switchToSolarBtn = document.getElementById("switch-to-solar-btn");
   var backWelcomeBtn = document.getElementById("back-welcome-btn");
 
-  var bgVideo1 = document.getElementById("bgVideo1");
-  var bgVideo2 = document.getElementById("bgVideo2");
-
-  var CROSSFADE_SECONDS = 1.5;
-  var CROSSFADE_MS = 1500;
   var VIEW_FADE_MS = 400;
 
-  var activeVideo = bgVideo1;
-  var standbyVideo = bgVideo2;
-  var isCrossfading = false;
+  var vantaEffect = null;
   var isTransitioning = false;
-  var crossfadeTimerId = null;
 
-  // Safely start playing a muted video element
-  function safePlayVideo(videoEl) {
-    if (!videoEl) {
+  // Remove any stray Vanta canvases inside #welcome-view to prevent duplicates
+  function cleanupDuplicateCanvases() {
+    if (!welcomeView) {
       return;
     }
-    var playPromise = videoEl.play();
-    if (playPromise && typeof playPromise.catch === "function") {
-      playPromise.catch(function () {
-        // Ignore autoplay restrictions if any
-      });
+    var canvases = welcomeView.querySelectorAll("canvas.vanta-canvas");
+    for (var i = 0; i < canvases.length; i += 1) {
+      if (canvases[i].parentNode === welcomeView) {
+        welcomeView.removeChild(canvases[i]);
+      }
     }
   }
 
-  // Trigger a smooth 1.5s crossfade from activeVideo to standbyVideo
-  function startVideoCrossfade() {
-    if (isCrossfading || !activeVideo || !standbyVideo) {
-      return;
+  // Safely destroy the active Vanta.js DOTS instance
+  function destroyVantaBackground() {
+    if (vantaEffect) {
+      try {
+        if (typeof vantaEffect.destroy === "function") {
+          vantaEffect.destroy();
+        }
+      } catch (err) {
+        console.warn("Vanta.js cleanup warning:", err);
+      }
+      vantaEffect = null;
     }
+    cleanupDuplicateCanvases();
+  }
+
+  // Initialize Vanta.js DOTS once when #welcome-view exists and is active
+  function initVantaBackground() {
     if (!welcomeView || !welcomeView.classList.contains("view-active")) {
       return;
     }
 
-    isCrossfading = true;
-
-    standbyVideo.currentTime = 0;
-    safePlayVideo(standbyVideo);
-
-    // Crossfade CSS opacity over 1.5 seconds
-    standbyVideo.classList.add("video-visible");
-    activeVideo.classList.remove("video-visible");
-
-    var previousVideo = activeVideo;
-    var nextActiveVideo = standbyVideo;
-
-    crossfadeTimerId = window.setTimeout(function () {
-      previousVideo.pause();
-      previousVideo.currentTime = 0;
-
-      activeVideo = nextActiveVideo;
-      standbyVideo = previousVideo;
-      isCrossfading = false;
-      crossfadeTimerId = null;
-    }, CROSSFADE_MS);
-  }
-
-  // Check remaining playback time on the currently active video
-  function handleVideoTimeUpdate(event) {
-    var currentVideo = event.target;
-    if (currentVideo !== activeVideo || isCrossfading) {
+    if (vantaEffect) {
       return;
     }
 
-    var duration = currentVideo.duration;
-    if (isNaN(duration) || duration <= 0) {
+    if (!window.THREE || !window.VANTA || typeof window.VANTA.DOTS !== "function") {
+      console.warn("Vanta.js DOTS or Three.js failed to load; using solid fallback background.");
       return;
     }
 
-    var fadeLeadTime = CROSSFADE_SECONDS;
-    if (duration < 3.0) {
-      fadeLeadTime = duration * 0.4;
-    }
+    cleanupDuplicateCanvases();
 
-    var timeRemaining = duration - currentVideo.currentTime;
-    if (timeRemaining <= fadeLeadTime) {
-      startVideoCrossfade();
-    }
-  }
-
-  // Fallback handler if a video reaches its end before crossfade triggers
-  function handleVideoEnded(event) {
-    if (event.target === activeVideo && !isCrossfading) {
-      startVideoCrossfade();
-    }
-  }
-
-  // Pause both background videos while View 2 is open
-  function pauseBackgroundVideos() {
-    if (crossfadeTimerId !== null) {
-      window.clearTimeout(crossfadeTimerId);
-      crossfadeTimerId = null;
-    }
-    isCrossfading = false;
-
-    if (bgVideo1) {
-      bgVideo1.pause();
-    }
-    if (bgVideo2) {
-      bgVideo2.pause();
+    try {
+      vantaEffect = window.VANTA.DOTS({
+        el: "#welcome-view",
+        mouseControls: true,
+        touchControls: true,
+        gyroControls: false,
+        minHeight: 200.00,
+        minWidth: 200.00,
+        scale: 1.00,
+        scaleMobile: 1.00,
+        backgroundColor: 0x222222,
+        color: 0xff8820,
+        color2: 0xff8820,
+        size: 3,
+        spacing: 35,
+        showLines: true
+      });
+    } catch (err) {
+      console.warn("Vanta.js DOTS initialization failed; using solid fallback background.", err);
+      vantaEffect = null;
+      cleanupDuplicateCanvases();
     }
   }
 
@@ -134,7 +104,7 @@
 
   // Clean 0.4s fade out of View 1 -> fade in of View 2 scrolled to top
   function goToCalculatorView() {
-    if (isTransitioning) {
+    if (isTransitioning || !welcomeView || !calculatorView) {
       return;
     }
     isTransitioning = true;
@@ -142,7 +112,7 @@
     welcomeView.classList.add("view-fading-out");
 
     window.setTimeout(function () {
-      pauseBackgroundVideos();
+      destroyVantaBackground();
 
       welcomeView.classList.remove("view-active", "view-fading-out");
       welcomeView.classList.add("view-hidden");
@@ -161,7 +131,7 @@
 
   // Clean 0.4s fade out of View 2 -> fade in of View 1
   function returnToWelcomeView() {
-    if (isTransitioning) {
+    if (isTransitioning || !welcomeView || !calculatorView) {
       return;
     }
     isTransitioning = true;
@@ -175,13 +145,13 @@
       welcomeView.classList.remove("view-hidden");
       welcomeView.classList.add("view-active");
 
-      if (activeVideo) {
-        activeVideo.classList.add("video-visible");
-        safePlayVideo(activeVideo);
-      }
-      if (standbyVideo) {
-        standbyVideo.classList.remove("video-visible");
-        standbyVideo.currentTime = 0;
+      initVantaBackground();
+      if (vantaEffect && typeof vantaEffect.resize === "function") {
+        window.requestAnimationFrame(function () {
+          if (vantaEffect && typeof vantaEffect.resize === "function") {
+            vantaEffect.resize();
+          }
+        });
       }
 
       window.scrollTo({ top: 0, behavior: "instant" });
@@ -189,14 +159,14 @@
     }, VIEW_FADE_MS);
   }
 
-  // Set up dual-video crossfade listeners and start initial playback
-  if (bgVideo1 && bgVideo2) {
-    bgVideo1.addEventListener("timeupdate", handleVideoTimeUpdate);
-    bgVideo2.addEventListener("timeupdate", handleVideoTimeUpdate);
-    bgVideo1.addEventListener("ended", handleVideoEnded);
-    bgVideo2.addEventListener("ended", handleVideoEnded);
-    safePlayVideo(bgVideo1);
+  // Initialize Vanta.js DOTS once DOM is ready
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initVantaBackground, { once: true });
+  } else {
+    initVantaBackground();
   }
+
+  window.addEventListener("pagehide", destroyVantaBackground);
 
   // Set default spotlight position near top-center for touch/initial load
   if (welcomeView) {
