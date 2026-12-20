@@ -1,4 +1,4 @@
-# Solar Feasibility Calculator ☀️
+# Solar Feasibility Calculator 
 
 An interactive calculator that estimates rooftop solar potential, installation capacity, and long-term savings using user-provided information.
 
