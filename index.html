@@ -3,294 +3,394 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Web-Based Rooftop Solar Feasibility &amp; Energy Saving Estimator</title>
+  <title>SolarFeasibility &mdash; Rooftop Solar &amp; Savings Estimator</title>
   <link rel="stylesheet" href="style.css">
-  <!-- Chart.js via CDN for interactive solar cost and payback visualizations -->
+  <!-- Chart.js via CDN for interactive cost and payback visualizations -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
 </head>
 <body data-theme="dark">
 
   <!-- =========================================================
-       VIEW 1: DARK MINIMALIST HERO + VANTA.JS DOTS + SPOTLIGHT
+       PERSISTENT TOP NAVIGATION BAR
        ========================================================= -->
-  <section id="welcome-view" class="view view-active" aria-label="Welcome Screen">
-    <!-- Cursor spotlight layer above Vanta.js DOTS canvas -->
-    <div class="welcome-spotlight" aria-hidden="true"></div>
+  <header class="site-navbar" id="site-navbar">
+    <div class="navbar-inner">
+      <a href="#welcome-view" class="brand-mark" id="nav-brand-link" aria-label="SolarFeasibility Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>SolarFeasibility</strong>
+          <small>Rooftop Estimator</small>
+        </span>
+      </a>
 
-    <!-- Centered minimalist editorial hero content with spacious Vanta DOTS showcase -->
-    <div class="welcome-hero">
-      <div class="welcome-top-cluster">
+      <nav class="nav-links" id="primary-nav" aria-label="Primary Navigation">
+        <button type="button" class="nav-link is-active" data-nav="home">Home</button>
+        <button type="button" class="nav-link" data-nav="how-it-works">How It Works</button>
+        <button type="button" class="nav-link" data-nav="calculator">Calculator</button>
+        <button type="button" class="nav-link" data-nav="about">About</button>
+      </nav>
+
+      <div class="navbar-actions">
+        <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Light or Dark Mode">
+          <span id="theme-icon" aria-hidden="true">&#9728;</span>
+          <span id="theme-label">Light</span>
+        </button>
+        <button type="button" id="nav-menu-toggle" class="nav-menu-toggle" aria-label="Toggle Navigation Menu" aria-expanded="false" aria-controls="primary-nav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       VIEW 1: HOME PAGE (HERO + VALUE + 3-STEP PROCESS)
+       ========================================================= -->
+  <section id="welcome-view" class="view view-active" aria-label="Home">
+    <!-- Hero with supporting Vanta.js DOTS background -->
+    <div id="welcome-hero-banner" class="welcome-hero-banner">
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="welcome-hero-content">
+        <p class="hero-sdg-line">
+          ALIGNED WITH UN <span class="sdg-accent">SDG 7 &amp; 13</span>
+        </p>
+
         <h1 class="hero-headline">
           Web-Based Rooftop Solar Feasibility &amp; Energy Saving Estimator
         </h1>
 
-        <p class="hero-sdg-line">
-          ALIGNED WITH <span class="sdg-accent">SDG 7 &amp; 13</span>
-        </p>
-      </div>
-
-      <!-- Uninterrupted open space showcasing the animated Vanta DOTS particles -->
-      <div class="welcome-vanta-stage" aria-hidden="true"></div>
-
-      <!-- Description, stats, and CTA positioned at bottom -->
-      <div class="welcome-bottom-cluster">
         <p class="hero-subheadline">
-          Every month, your roof lets free energy slip away. Turn sunlight into measurable savings.
+          Find out what rooftop solar system size fits your home, how much PM Surya Ghar subsidy applies, and how long it takes for electricity bill savings to pay back the installation cost.
         </p>
 
-        <!-- Three clean inline stat highlights separated by thin vertical dividers -->
-        <div class="hero-stats-row" aria-label="Key Estimator Highlights">
-          <div class="hero-stat-item">
-            <span class="hero-stat-value">Up to &#8377;78,000</span>
-            <span class="hero-stat-label">PM Surya Ghar Subsidy</span>
-          </div>
-          <div class="hero-stat-divider" aria-hidden="true"></div>
-          <div class="hero-stat-item">
-            <span class="hero-stat-value">~3&ndash;4 Years</span>
-            <span class="hero-stat-label">Typical Payback</span>
-          </div>
-          <div class="hero-stat-divider" aria-hidden="true"></div>
-          <div class="hero-stat-item">
-            <span class="hero-stat-value">100% Transparent</span>
-            <span class="hero-stat-label">Live Formulas &amp; Sources</span>
-          </div>
+        <div class="hero-actions">
+          <button type="button" id="switch-to-solar-btn" class="btn-primary">
+            <span>Calculate Solar Savings</span>
+            <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 5 7 7-7 7"></path>
+            </svg>
+          </button>
+
+          <button type="button" id="hero-how-it-works-btn" class="btn-secondary">
+            How It Works
+          </button>
         </div>
 
-        <div class="hero-cta-wrap">
-          <div class="cta-border-shell">
-            <span class="cta-border-halo" aria-hidden="true"></span>
-            <button type="button" id="switch-to-solar-btn" class="sunrise-cta-btn">
-              <span class="cta-label">Let&rsquo;s Calculate</span>
-              <svg class="cta-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14"></path>
-                <path d="m13 5 7 7-7 7"></path>
-              </svg>
-            </button>
+        <div class="hero-highlights" aria-label="Key Estimator Highlights">
+          <div class="hero-highlight-item">
+            <span class="highlight-value">Up to &#8377;78,000</span>
+            <span class="highlight-label">PM Surya Ghar Subsidy</span>
+          </div>
+          <div class="hero-highlight-divider" aria-hidden="true"></div>
+          <div class="hero-highlight-item">
+            <span class="highlight-value">~3&ndash;4 Years</span>
+            <span class="highlight-label">Typical Payback</span>
+          </div>
+          <div class="hero-highlight-divider" aria-hidden="true"></div>
+          <div class="hero-highlight-item">
+            <span class="highlight-value">100% Transparent</span>
+            <span class="highlight-label">Open Formulas &amp; Sources</span>
           </div>
         </div>
       </div>
     </div>
-  </section>
 
-  <!-- =========================================================
-       VIEW 2: SIMPLIFIED ARCHITECTURAL SOLAR CALCULATOR DASHBOARD
-       ========================================================= -->
-  <section id="calculator-view" class="view view-hidden" aria-label="Solar Calculator Dashboard">
-    <!-- Clean architectural topbar -->
-    <header class="dashboard-topbar">
-      <div class="topbar-inner">
-        <button type="button" id="back-welcome-btn" class="topbar-back-btn">
-          &larr; Back to Welcome
-        </button>
-
-        <div class="topbar-title">
-          <span>Solar Feasibility &amp; Savings Estimator</span>
+    <!-- Value Overview -->
+    <div class="home-section">
+      <div class="section-container">
+        <div class="section-heading">
+          <span class="section-kicker">Why Use This Estimator</span>
+          <h2>Practical estimates built for homeowners</h2>
+          <p>No sales pitch or technical guesswork. Every recommendation connects your actual electricity bill and roof space to published benchmarks.</p>
         </div>
 
-        <div class="topbar-actions">
-          <a href="#methodology-zone" class="topbar-anchor">How It Works &darr;</a>
-          <button type="button" id="theme-toggle-btn" class="theme-toggle-btn" aria-label="Toggle Light or Dark Mode">
-            <span id="theme-icon" aria-hidden="true">&#9728;</span>
-            <span id="theme-label">Light</span>
+        <div class="value-grid">
+          <article class="value-card">
+            <h3>Realistic Sizing</h3>
+            <p>Matches your monthly electricity consumption against your available shade-free roof space using 100 sq. ft. per kW and an 80% performance ratio.</p>
+          </article>
+          <article class="value-card">
+            <h3>Clear Cost &amp; Subsidy Breakdown</h3>
+            <p>Separates total installation cost, Central Financial Assistance under PM Surya Ghar, and your estimated out-of-pocket investment.</p>
+          </article>
+          <article class="value-card">
+            <h3>Long-Term Payback View</h3>
+            <p>Visualizes 25-year cumulative bill savings alongside simple payback period and annual CO&#8322; reduction.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Step Process -->
+    <div id="how-it-works" class="home-section home-section-alt">
+      <div class="section-container">
+        <div class="section-heading">
+          <span class="section-kicker">How It Works</span>
+          <h2>Three simple steps to evaluate rooftop solar</h2>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <span class="step-number">01</span>
+            <h3>Enter your location and electricity details</h3>
+            <p>Select your region&rsquo;s sunlight zone, your average electricity rate, and your current monthly power bill.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">02</span>
+            <h3>Configure your rooftop and solar requirements</h3>
+            <p>Adjust your available shade-free roof area to check the maximum system capacity your terrace can support.</p>
+          </article>
+          <article class="step-card">
+            <span class="step-number">03</span>
+            <h3>Explore your estimated savings and feasibility</h3>
+            <p>Review your recommended system size, subsidy eligibility, payback timeline, and step-by-step calculation details.</p>
+          </article>
+        </div>
+
+        <div class="home-cta-banner">
+          <div>
+            <h3>Ready to check your home&rsquo;s solar potential?</h3>
+            <p>Takes less than a minute with sensible defaults already loaded.</p>
+          </div>
+          <button type="button" id="home-bottom-cta-btn" class="btn-primary">
+            <span>Open Calculator</span>
+            <svg class="btn-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m13 5 7 7-7 7"></path>
+            </svg>
           </button>
         </div>
       </div>
-    </header>
+    </div>
 
+    <footer class="site-footer">
+      <div class="section-container footer-inner">
+        <span>Web-Based Rooftop Solar Feasibility &amp; Energy Saving Estimator</span>
+        <span>Team: Bharat Gupta, Atharv Gupta, Tejasva Pratap Singh, Adhyayan Upamannyu &bull; Guide: Mr. Abhinav R B.</span>
+      </div>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       VIEW 2: GUIDED SOLAR CALCULATOR & METHODOLOGY
+       ========================================================= -->
+  <section id="calculator-view" class="view view-hidden" aria-label="Solar Calculator">
     <main class="dashboard-container">
 
-      <!-- =======================================================
-           PRIMARY SECTION: HOME INPUTS + FINANCIAL RESULTS
-           ======================================================= -->
       <section id="calculator-zone" class="editorial-section">
-        <header class="studio-sheet-header">
-          <h2 class="studio-display-title">Estimate Your Home Solar System &amp; Savings</h2>
-          <p class="studio-lead-note">
-            Enter your monthly electricity bill, available roof space, and location to see a realistic system size, estimated subsidy, and yearly savings.
-          </p>
+        <header class="calc-page-header">
+          <div>
+            <button type="button" id="back-welcome-btn" class="inline-back-link">
+              &larr; Back to Home
+            </button>
+            <h1 class="calc-page-title">Estimate Your Home Solar System &amp; Savings</h1>
+            <p class="calc-page-subtitle">
+              Adjust your electricity bill, roof space, and location below. Every estimate updates immediately.
+            </p>
+          </div>
+          <button type="button" id="reset-calculator-btn" class="btn-secondary btn-compact">
+            Reset Defaults
+          </button>
         </header>
 
         <div class="calculator-split">
-          <!-- Left: Simple Everyday Input Controls -->
-          <aside class="blueprint-panel input-panel" aria-label="Your Home Details">
-            <div class="panel-corner-marks" aria-hidden="true"></div>
-            <h3 class="subsection-title">Your Home Details</h3>
+          <!-- Left: Guided Input Panel -->
+          <aside class="surface-panel input-panel" aria-label="Your Home Details">
+            <div class="input-panel-header">
+              <h2>Your Home Details</h2>
+              <span class="input-panel-hint">Sensible defaults loaded</span>
+            </div>
 
-            <!-- Monthly Electricity Bill -->
-            <div class="input-group">
-              <div class="label-row">
-                <label for="bill-number">Monthly Electricity Bill (&#8377;)</label>
-                <span class="input-range-hint">&#8377;500 &ndash; &#8377;25,000</span>
+            <!-- Section 1: Essential Electricity & Location -->
+            <div class="input-section">
+              <div class="input-section-title">1. Electricity &amp; Location</div>
+
+              <div class="input-group">
+                <div class="label-row">
+                  <label for="bill-number">Monthly Electricity Bill (&#8377;)</label>
+                  <span class="input-range-hint">&#8377;500 &ndash; &#8377;25,000</span>
+                </div>
+                <div class="number-input-wrap">
+                  <span class="input-affix">&#8377;</span>
+                  <input type="number" id="bill-number" min="500" max="25000" step="100" value="3000" aria-describedby="bill-validation-msg">
+                </div>
+                <input type="range" id="bill-slider" class="range-slider" min="500" max="25000" step="100" value="3000" aria-label="Monthly electricity bill slider">
+                <div class="range-minmax">
+                  <span>&#8377;500</span>
+                  <span>&#8377;25,000</span>
+                </div>
+                <p id="bill-validation-msg" class="input-validation-msg" role="status" hidden></p>
               </div>
-              <div class="number-input-wrap">
-                <span class="input-affix">&#8377;</span>
-                <input type="number" id="bill-number" min="500" max="25000" step="100" value="3000">
-              </div>
-              <input type="range" id="bill-slider" class="range-slider" min="500" max="25000" step="100" value="3000" aria-label="Monthly electricity bill slider">
-              <div class="range-minmax">
-                <span>&#8377;500</span>
-                <span>&#8377;25,000</span>
+
+              <div class="input-group">
+                <label for="irradiance-select">Your Location</label>
+                <select id="irradiance-select" class="select-input">
+                  <option value="4.6" selected>Bengaluru (4.6 kWh/m&sup2;/day)</option>
+                  <option value="5.2">Northern Plains (5.2 kWh/m&sup2;/day)</option>
+                  <option value="4.8">Central India (4.8 kWh/m&sup2;/day)</option>
+                  <option value="4.2">Coastal / Hill Region (4.2 kWh/m&sup2;/day)</option>
+                </select>
+                <p class="input-helper">Estimates average daily sunlight in your region.</p>
               </div>
             </div>
 
-            <!-- Available Roof Space -->
-            <div class="input-group">
-              <div class="label-row">
-                <label for="roof-number">Available Roof Space (sq. ft.)</label>
-                <span class="input-range-hint">50 &ndash; 2,000 sq. ft.</span>
+            <!-- Section 2: Rooftop Space -->
+            <div class="input-section">
+              <div class="input-section-title">2. Rooftop Space</div>
+
+              <div class="input-group">
+                <div class="label-row">
+                  <label for="roof-number">Available Roof Space (sq. ft.)</label>
+                  <span class="input-range-hint">50 &ndash; 2,000 sq. ft.</span>
+                </div>
+                <div class="number-input-wrap">
+                  <input type="number" id="roof-number" min="50" max="2000" step="10" value="300" aria-describedby="roof-validation-msg">
+                  <span class="input-affix">sq. ft.</span>
+                </div>
+                <input type="range" id="roof-slider" class="range-slider" min="50" max="2000" step="10" value="300" aria-label="Available roof space slider">
+                <div class="range-minmax">
+                  <span>50 sq. ft.</span>
+                  <span>2,000 sq. ft.</span>
+                </div>
+                <p class="input-helper">Open, shade-free terrace area available for panels (~100 sq. ft. per kW).</p>
+                <p id="roof-validation-msg" class="input-validation-msg" role="status" hidden></p>
               </div>
-              <div class="number-input-wrap">
-                <input type="number" id="roof-number" min="50" max="2000" step="10" value="300">
-                <span class="input-affix">sq. ft.</span>
-              </div>
-              <input type="range" id="roof-slider" class="range-slider" min="50" max="2000" step="10" value="300" aria-label="Available roof space slider">
-              <div class="range-minmax">
-                <span>50 sq. ft.</span>
-                <span>2,000 sq. ft.</span>
-              </div>
-              <p class="input-helper">Open, shade-free terrace area available for panels.</p>
             </div>
 
-            <!-- Electricity Rate -->
-            <div class="input-group">
-              <label for="tariff-select">Electricity Rate (&#8377;/kWh)</label>
-              <select id="tariff-select" class="select-input">
-                <option value="7.5" selected>Bengaluru BESCOM Avg (&#8377;7.50 / kWh)</option>
-                <option value="6.5">Standard Domestic (&#8377;6.50 / kWh)</option>
-                <option value="8.5">High Slab Tariff (&#8377;8.50 / kWh)</option>
-                <option value="5.5">Low / Subsidized Slab (&#8377;5.50 / kWh)</option>
-              </select>
-              <p class="input-helper">Average price per unit on your electricity bill.</p>
-            </div>
-
-            <!-- Your Location -->
-            <div class="input-group">
-              <label for="irradiance-select">Your Location</label>
-              <select id="irradiance-select" class="select-input">
-                <option value="4.6" selected>Bengaluru (4.6 kWh/m&sup2;/day)</option>
-                <option value="5.2">Northern Plains (5.2 kWh/m&sup2;/day)</option>
-                <option value="4.8">Central India (4.8 kWh/m&sup2;/day)</option>
-                <option value="4.2">Coastal / Hill Region (4.2 kWh/m&sup2;/day)</option>
-              </select>
-              <p class="input-helper">Estimates average daily sunlight in your region.</p>
-            </div>
-
-            <p class="input-live-caption">
-              Results update automatically as you adjust your details.
-            </p>
+            <!-- Section 3: Advanced / Tariff Configuration -->
+            <details class="input-advanced" open>
+              <summary>Electricity Rate (Advanced)</summary>
+              <div class="input-group">
+                <label for="tariff-select">Electricity Rate (&#8377;/kWh)</label>
+                <select id="tariff-select" class="select-input">
+                  <option value="7.5" selected>Bengaluru BESCOM Avg (&#8377;7.50 / kWh)</option>
+                  <option value="6.5">Standard Domestic (&#8377;6.50 / kWh)</option>
+                  <option value="8.5">High Slab Tariff (&#8377;8.50 / kWh)</option>
+                  <option value="5.5">Low / Subsidized Slab (&#8377;5.50 / kWh)</option>
+                </select>
+                <p class="input-helper">Average price per unit on your electricity bill.</p>
+              </div>
+            </details>
           </aside>
 
-          <!-- Right: Financial Results Priority + Visuals -->
+          <!-- Right: Progressive Disclosure Results -->
           <div class="results-flow">
 
-            <!-- Priority 1: Financial & System Summary (A -> H) -->
-            <div class="results-summary-sheet">
-              <div id="roof-insufficient-warning" class="roof-warning-banner" role="alert" hidden>
-                <strong>Insufficient Roof Space:</strong> A standard minimum 1.0 kW solar system requires ~100 sq. ft. (at 100 sq. ft./kW). Your entered space is below this minimum; the financial figures below reflect a 1.0 kW reference system only if additional shade-free space is available.
-              </div>
-              <!-- A: Recommended System + B/C/D: Cost & Subsidy Breakdown -->
-              <div class="summary-top-row">
-                <div class="summary-primary-block">
+            <!-- Insufficient Roof Space Alert -->
+            <div id="roof-insufficient-warning" class="roof-warning-banner" role="alert" hidden>
+              <strong>Insufficient Roof Space:</strong> A standard minimum 1.0 kW solar system requires ~100 sq. ft. (at 100 sq. ft./kW). Your entered space is below this minimum; the financial figures below reflect a 1.0 kW reference system only if additional shade-free space is available.
+            </div>
+
+            <!-- Tier 1: Key Decision Metrics -->
+            <div class="surface-panel primary-results-card">
+              <div class="primary-kpis-grid">
+                <div class="primary-kpi">
                   <div class="metric-label">Recommended Solar System</div>
                   <div id="kpi-capacity" class="stat-value-xl">3.0 kW</div>
                   <div id="kpi-capacity-sub" class="stat-sub">Requires ~300 sq. ft. of roof space</div>
-                  <div class="spec-bar-wrap">
-                    <div class="spec-bar-meta">
-                      <span>Roof space used</span>
-                      <span id="roof-util-pct-text">100%</span>
+                </div>
+
+                <div class="primary-kpi">
+                  <div class="metric-label">Your Cost After Subsidy</div>
+                  <div id="kpi-net-cost" class="stat-value-xl accent-orange">&#8377;96,000</div>
+                  <div class="stat-sub">Total cost minus PM Surya Ghar aid</div>
+                </div>
+
+                <div class="primary-kpi">
+                  <div class="metric-label">Annual Bill Savings</div>
+                  <div id="kpi-savings" class="stat-value-xl">&#8377;30,222/yr</div>
+                  <div id="kpi-savings-month" class="stat-sub">Approx. &#8377;2,519 / month</div>
+                </div>
+
+                <div class="primary-kpi">
+                  <div class="metric-label">Estimated Payback</div>
+                  <div id="kpi-payback" class="stat-value-xl">3.2 Years</div>
+                  <div class="stat-sub">25-year typical panel life</div>
+                </div>
+              </div>
+
+              <!-- Proportional Cost Breakdown Bar -->
+              <div class="cost-breakdown-strip">
+                <div class="cost-inline-figures">
+                  <span>Total System Cost: <strong id="ruler-gross-label">&#8377;1,74,000</strong></span>
+                  <span>Government Subsidy: <strong id="kpi-subsidy" class="accent-green">&#8377;78,000</strong></span>
+                </div>
+                <div class="split-ruler-bar" aria-label="Total Cost Breakdown">
+                  <div id="ruler-subsidy-bar" class="split-seg seg-subsidy" style="width: 45%"></div>
+                  <div id="ruler-net-bar" class="split-seg seg-net" style="width: 55%"></div>
+                </div>
+                <div class="split-ruler-ticks">
+                  <span id="ruler-subsidy-pct">Subsidy 45%</span>
+                  <span id="ruler-net-pct">Your cost 55%</span>
+                </div>
+              </div>
+
+              <!-- Expandable Secondary Metrics -->
+              <details class="secondary-metrics-details">
+                <summary>View detailed generation, environmental &amp; timeline breakdown</summary>
+                <div class="secondary-metrics-grid">
+                  <div class="secondary-metric-item">
+                    <div class="metric-label">Annual Solar Generation</div>
+                    <div id="kpi-generation" class="stat-value-md">4,030 kWh/yr</div>
+                    <div id="kpi-generation-month" class="stat-sub">~336 units / month</div>
+                    <div class="mini-scale-track" aria-hidden="true">
+                      <div id="bill-offset-bar" class="mini-scale-fill"></div>
                     </div>
+                    <div id="bill-offset-label" class="mini-scale-caption">Covers ~84% of annual usage</div>
+                  </div>
+
+                  <div class="secondary-metric-item">
+                    <div class="metric-label">Environmental Benefits</div>
+                    <div id="kpi-co2" class="stat-value-md accent-green">3.30 Tons/yr</div>
+                    <div id="kpi-trees" class="stat-sub">Equivalent to ~149 trees planted</div>
+                    <div class="stat-note">Estimated grid CO&#8322; emissions avoided</div>
+                  </div>
+
+                  <div class="secondary-metric-item">
+                    <div class="metric-label">Roof Space Utilization</div>
+                    <div id="roof-util-pct-text" class="stat-value-md">100%</div>
                     <div class="spec-ruler-track">
                       <div id="roof-util-bar" class="spec-ruler-fill fill-orange"></div>
                     </div>
-                  </div>
-                </div>
-
-                <div class="summary-cost-block">
-                  <div class="cost-trio-grid">
-                    <div>
-                      <div class="metric-label">Estimated Total System Cost</div>
-                      <div id="ruler-gross-label" class="stat-value-md">&#8377;1,74,000</div>
-                      <div class="stat-note">Estimated cost before subsidy</div>
-                    </div>
-
-                    <div>
-                      <div class="metric-label">Government Solar Subsidy</div>
-                      <div id="kpi-subsidy" class="stat-value-md accent-green">&#8377;78,000</div>
-                      <div class="stat-note">Estimated PM Surya Ghar aid, subject to eligibility</div>
-                    </div>
-
-                    <div>
-                      <div class="metric-label">Your Estimated Cost After Subsidy</div>
-                      <div id="kpi-net-cost" class="stat-value-lg accent-orange">&#8377;96,000</div>
-                      <div class="stat-note">Total cost minus subsidy</div>
-                    </div>
+                    <div class="stat-note">Share of entered shade-free roof area</div>
                   </div>
 
-                  <!-- Proportional Cost vs Subsidy Bar -->
-                  <div class="split-ruler-wrap" aria-label="Total Cost Breakdown">
-                    <div class="split-ruler-bar">
-                      <div id="ruler-subsidy-bar" class="split-seg seg-subsidy" style="width: 45%"></div>
-                      <div id="ruler-net-bar" class="split-seg seg-net" style="width: 55%"></div>
+                  <div class="secondary-metric-item">
+                    <div class="metric-label">25-Year Payback Timeline</div>
+                    <div class="horizon-ruler" aria-label="25-year payback timeline">
+                      <div class="horizon-track">
+                        <div id="payback-marker" class="horizon-cursor" style="left: 13%"></div>
+                      </div>
+                      <div class="horizon-ticks">
+                        <span>Yr 0</span>
+                        <span id="payback-marker-label">Yr 3.2</span>
+                        <span>Yr 25</span>
+                      </div>
                     </div>
-                    <div class="split-ruler-ticks">
-                      <span id="ruler-subsidy-pct">Subsidy 45%</span>
-                      <span id="ruler-net-pct">Your cost 55%</span>
-                    </div>
+                    <div class="stat-note">Break-even point on 25-year horizon</div>
                   </div>
                 </div>
-              </div>
-
-              <!-- E / F / G / H: Savings, Payback, Generation, Environmental Benefits -->
-              <div class="kpi-editorial-grid">
-                <div class="kpi-item">
-                  <div class="kpi-label">Annual Electricity Bill Savings</div>
-                  <div id="kpi-savings" class="kpi-value accent-orange">&#8377;30,222/yr</div>
-                  <div id="kpi-savings-month" class="kpi-sub">Approx. &#8377;2,519 / month</div>
-                  <div class="stat-note">Estimated reduction in electricity expenses</div>
-                  <div class="mini-scale-track" aria-hidden="true">
-                    <div id="bill-offset-bar" class="mini-scale-fill"></div>
-                  </div>
-                  <div id="bill-offset-label" class="mini-scale-caption">Covers ~84% of annual usage</div>
-                </div>
-
-                <div class="kpi-item">
-                  <div class="kpi-label">Estimated Payback Period</div>
-                  <div id="kpi-payback" class="kpi-value">3.2 Years</div>
-                  <div class="kpi-sub">25-year typical panel life</div>
-                  <div class="stat-note">Time for savings to recover your cost</div>
-                  <div class="horizon-ruler" aria-label="25-year payback timeline">
-                    <div class="horizon-track">
-                      <div id="payback-marker" class="horizon-cursor" style="left: 13%"></div>
-                    </div>
-                    <div class="horizon-ticks">
-                      <span>Yr 0</span>
-                      <span id="payback-marker-label">Yr 3.2</span>
-                      <span>Yr 25</span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="kpi-item">
-                  <div class="kpi-label">Annual Solar Generation</div>
-                  <div id="kpi-generation" class="kpi-value">4,030 kWh/yr</div>
-                  <div id="kpi-generation-month" class="kpi-sub">~336 units / month</div>
-                  <div class="stat-note">Estimated clean power generated yearly</div>
-                </div>
-
-                <div class="kpi-item">
-                  <div class="kpi-label">Environmental Benefits</div>
-                  <div id="kpi-co2" class="kpi-value accent-green">3.30 Tons/yr</div>
-                  <div id="kpi-trees" class="kpi-sub">Equivalent to ~149 trees planted</div>
-                  <div class="stat-note">Estimated grid CO&#8322; emissions avoided</div>
-                </div>
-              </div>
+              </details>
             </div>
 
-            <!-- Priority 2: Simplified Suitability & Rooftop Layout -->
+            <!-- Tier 2: Feasibility Score + Rooftop Illustration -->
             <div class="studio-top-asymmetry">
-              <!-- Simplified Suitability Explanation -->
-              <div class="blueprint-panel score-hero">
-                <div class="panel-corner-marks" aria-hidden="true"></div>
+              <div class="surface-panel score-hero">
                 <div class="score-main-row">
                   <div class="score-ring-container">
                     <svg class="score-ring-svg" viewBox="0 0 140 140" aria-hidden="true">
@@ -327,12 +427,10 @@
                 </details>
               </div>
 
-              <!-- Simplified Rooftop Panel Illustration -->
-              <div class="blueprint-panel rooftop-plan-panel" aria-label="Estimated Rooftop Layout">
-                <div class="panel-corner-marks" aria-hidden="true"></div>
+              <div class="surface-panel rooftop-plan-panel" aria-label="Estimated Rooftop Layout">
                 <div class="blueprint-plan-head">
-                  <h3 class="blueprint-plan-title">Estimated Rooftop Layout</h3>
-                  <span id="bp-utilization-label" class="bp-stat-chip">100% Allocated</span>
+                  <h3>Estimated Rooftop Layout</h3>
+                  <span id="bp-utilization-label" class="bp-stat-chip">100% of space used</span>
                 </div>
 
                 <div class="rooftop-svg-frame">
@@ -340,20 +438,16 @@
                     <title>Illustrative diagram showing how the estimated solar panels fit inside your entered available roof space.</title>
                     <defs>
                       <pattern id="bp-grid-pat" width="20" height="20" patternUnits="userSpaceOnUse">
-                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.07" stroke-width="0.7"></path>
+                        <path d="M 20 0 L 0 0 0 20" fill="none" stroke="currentColor" stroke-opacity="0.06" stroke-width="0.7"></path>
                       </pattern>
                     </defs>
                     <rect x="0" y="0" width="340" height="176" fill="url(#bp-grid-pat)"></rect>
 
-                    <!-- Available Roof Space Label -->
                     <text id="bp-roof-dim-w" x="170" y="16" text-anchor="middle" class="bp-svg-text">Available Roof Space (~17.3 ft &times; 17.3 ft)</text>
 
-                    <!-- Roof Boundary -->
-                    <rect x="28" y="26" width="284" height="134" rx="3" class="bp-slab-rect"></rect>
-                    <!-- Walkway & clearance border -->
+                    <rect x="28" y="26" width="284" height="134" rx="4" class="bp-slab-rect"></rect>
                     <rect x="38" y="36" width="264" height="114" rx="2" class="bp-setback-rect"></rect>
 
-                    <!-- Dynamic PV Panel Grid Group (populated by calculator.js) -->
                     <g id="bp-panels-group"></g>
                   </svg>
                 </div>
@@ -372,12 +466,9 @@
 
         <hr class="editorial-divider">
 
-        <!-- =======================================================
-             CHARTS SECTION
-             ======================================================= -->
+        <!-- Tier 3: Charts -->
         <div class="charts-split">
-          <div class="chart-block blueprint-frame">
-            <div class="panel-corner-marks" aria-hidden="true"></div>
+          <div class="chart-block surface-panel">
             <div class="chart-header">
               <h3>System Cost Breakdown</h3>
               <p>Compare total cost, estimated government subsidy, and your net cost across standard 1 kW, 2 kW, and 3 kW home systems.</p>
@@ -387,8 +478,7 @@
             </div>
           </div>
 
-          <div class="chart-block blueprint-frame">
-            <div class="panel-corner-marks" aria-hidden="true"></div>
+          <div class="chart-block surface-panel">
             <div class="chart-header">
               <h3>When Will Your Solar System Pay for Itself?</h3>
               <p>Shows how your cumulative yearly bill savings grow over 25 years compared to your estimated cost after subsidy.</p>
@@ -402,18 +492,16 @@
 
         <hr class="editorial-divider">
 
-        <!-- =======================================================
-             STANDARD BENCHMARK COMPARISON TABLE (1 kW - 3 kW)
-             ======================================================= -->
-        <div class="table-block">
+        <!-- Standard Benchmark Table -->
+        <div class="table-block surface-panel">
           <div class="table-header">
             <h3>Standard 1 kW &ndash; 3 kW Benchmark Comparison</h3>
             <p>
               Reference comparison of standard PM Surya Ghar subsidy tiers (1 kW, 2 kW, and 3 kW). Your individually recommended system (<strong id="benchmark-user-kw">3.0 kW</strong>) is shown at the top and may exceed 3 kW depending on your bill and roof space.
             </p>
           </div>
-          <div class="table-scroll">
-            <table class="data-table">
+          <div class="table-scroll benchmark-table-scroll">
+            <table class="data-table benchmark-table">
               <thead>
                 <tr>
                   <th>System Size</th>
@@ -426,28 +514,28 @@
               </thead>
               <tbody>
                 <tr id="tier-row-1">
-                  <td><strong>1 kW System</strong> <span class="rec-tag" id="rec-tag-1">Closest Tier</span></td>
-                  <td>100 sq. ft.</td>
-                  <td>&#8377;58,000</td>
-                  <td class="text-green">&#8377;30,000</td>
-                  <td><strong>&#8377;28,000</strong></td>
-                  <td id="tier-payback-1">2.8 Years</td>
+                  <td data-label="System Size"><div class="benchmark-tier-title"><strong>1 kW System</strong> <span class="rec-tag" id="rec-tag-1">Closest Tier</span></div></td>
+                  <td data-label="Roof Space Needed">100 sq. ft.</td>
+                  <td data-label="Total Cost">&#8377;58,000</td>
+                  <td data-label="Government Subsidy" class="text-green">&#8377;30,000</td>
+                  <td data-label="Your Cost"><strong>&#8377;28,000</strong></td>
+                  <td data-label="Estimated Payback" id="tier-payback-1">2.8 Years</td>
                 </tr>
                 <tr id="tier-row-2">
-                  <td><strong>2 kW System</strong> <span class="rec-tag" id="rec-tag-2">Closest Tier</span></td>
-                  <td>200 sq. ft.</td>
-                  <td>&#8377;1,16,000</td>
-                  <td class="text-green">&#8377;60,000</td>
-                  <td><strong>&#8377;56,000</strong></td>
-                  <td id="tier-payback-2">2.8 Years</td>
+                  <td data-label="System Size"><div class="benchmark-tier-title"><strong>2 kW System</strong> <span class="rec-tag" id="rec-tag-2">Closest Tier</span></div></td>
+                  <td data-label="Roof Space Needed">200 sq. ft.</td>
+                  <td data-label="Total Cost">&#8377;1,16,000</td>
+                  <td data-label="Government Subsidy" class="text-green">&#8377;60,000</td>
+                  <td data-label="Your Cost"><strong>&#8377;56,000</strong></td>
+                  <td data-label="Estimated Payback" id="tier-payback-2">2.8 Years</td>
                 </tr>
                 <tr id="tier-row-3">
-                  <td><strong>3 kW System</strong> <span class="rec-tag" id="rec-tag-3">Closest Tier</span></td>
-                  <td>300 sq. ft.</td>
-                  <td>&#8377;1,74,000</td>
-                  <td class="text-green">&#8377;78,000</td>
-                  <td><strong>&#8377;96,000</strong></td>
-                  <td id="tier-payback-3">3.2 Years</td>
+                  <td data-label="System Size"><div class="benchmark-tier-title"><strong>3 kW System</strong> <span class="rec-tag" id="rec-tag-3">Closest Tier</span></div></td>
+                  <td data-label="Roof Space Needed">300 sq. ft.</td>
+                  <td data-label="Total Cost">&#8377;1,74,000</td>
+                  <td data-label="Government Subsidy" class="text-green">&#8377;78,000</td>
+                  <td data-label="Your Cost"><strong>&#8377;96,000</strong></td>
+                  <td data-label="Estimated Payback" id="tier-payback-3">3.2 Years</td>
                 </tr>
               </tbody>
             </table>
@@ -458,19 +546,17 @@
       <hr class="editorial-divider major-divider">
 
       <!-- =======================================================
-           SECONDARY EXPANDABLE DETAILS: METHODOLOGY, SOURCES, ASSUMPTIONS
+           ABOUT / METHODOLOGY / SOURCES
            ======================================================= -->
-      <section id="methodology-zone" class="editorial-section">
+      <section id="about-methodology" class="editorial-section">
         <div class="secondary-header">
-          <h2>Methodology, Sources &amp; Assumptions</h2>
-          <p>Optional background details showing every formula, data source, and assumption used in this estimator.</p>
+          <h2>About, Methodology &amp; Data Sources</h2>
+          <p>Transparent equations, verified data portals, and engineering assumptions behind every number in this estimator.</p>
         </div>
 
-        <!-- Expandable 1: How is this calculated? -->
         <details class="studio-details">
           <summary>How is this calculated?</summary>
           <div class="details-body">
-            <!-- Step 1 -->
             <article class="visual-step-row">
               <div class="step-text-col">
                 <h3>1. Monthly &amp; Daily Electricity Usage</h3>
@@ -495,7 +581,6 @@
               </div>
             </article>
 
-            <!-- Step 2 -->
             <article class="visual-step-row">
               <div class="step-text-col">
                 <h3>2. Recommended System Size (Demand vs. Roof Limit)</h3>
@@ -522,7 +607,6 @@
               </div>
             </article>
 
-            <!-- Step 3 -->
             <article class="visual-step-row">
               <div class="step-text-col">
                 <h3>3. Annual Solar Generation &amp; Electricity Bill Savings</h3>
@@ -547,7 +631,6 @@
               </div>
             </article>
 
-            <!-- Step 4 -->
             <article class="visual-step-row">
               <div class="step-text-col">
                 <h3>4. System Cost, Government Subsidy &amp; Payback Period</h3>
@@ -574,7 +657,6 @@
               </div>
             </article>
 
-            <!-- Step 5 -->
             <article class="visual-step-row">
               <div class="step-text-col">
                 <h3>5. Carbon Emissions Avoided &amp; Tree Equivalent</h3>
@@ -598,7 +680,6 @@
               </div>
             </article>
 
-            <!-- Step 6 -->
             <article class="score-breakdown-editorial">
               <div class="score-breakdown-header">
                 <h3>6. Overall Solar Feasibility Score (0&ndash;100)</h3>
@@ -611,7 +692,6 @@
           </div>
         </details>
 
-        <!-- Expandable 2: Where do these figures come from? -->
         <details class="studio-details">
           <summary>Where do these figures come from?</summary>
           <div class="details-body">
@@ -685,7 +765,6 @@
           </div>
         </details>
 
-        <!-- Expandable 3: Technical assumptions and limitations -->
         <details class="studio-details">
           <summary>Technical assumptions and limitations</summary>
           <div class="details-body">
@@ -733,7 +812,6 @@
           </div>
         </details>
 
-        <!-- Project Credits -->
         <footer class="dashboard-footer">
           <span class="footer-mark">Project Team &amp; Guidance</span>
           <p>Team: Bharat Gupta, Atharv Gupta, Tejasva Pratap Singh, Adhyayan Upamannyu | Guide: Mr. Abhinav R B.</p>

@@ -1,72 +1,55 @@
-/* =====================================================================
-   welcome.js
-   Handles:
-   1. Vanta.js DOTS interactive WebGL background on #welcome-view
-   2. Interactive circular mouse spotlight (--mouse-x, --mouse-y)
-   3. Clean 0.4s fade transition between View 1 and View 2
-   ===================================================================== */
-
 (function () {
   "use strict";
 
   var welcomeView = document.getElementById("welcome-view");
   var calculatorView = document.getElementById("calculator-view");
+  var heroBanner = document.getElementById("welcome-hero-banner");
   var switchToSolarBtn = document.getElementById("switch-to-solar-btn");
+  var homeBottomCtaBtn = document.getElementById("home-bottom-cta-btn");
+  var heroHowItWorksBtn = document.getElementById("hero-how-it-works-btn");
   var backWelcomeBtn = document.getElementById("back-welcome-btn");
-
-  var VIEW_FADE_MS = 400;
+  var navBrandLink = document.getElementById("nav-brand-link");
+  var primaryNav = document.getElementById("primary-nav");
+  var navMenuToggle = document.getElementById("nav-menu-toggle");
+  var navLinks = document.querySelectorAll("[data-nav]");
+  var howItWorksSection = document.getElementById("how-it-works");
+  var aboutSection = document.getElementById("about-methodology");
 
   var vantaEffect = null;
-  var isTransitioning = false;
+  var VIEW_FADE_MS = 280;
+  var activeTransitionTimer = null;
 
-  // Remove any stray Vanta canvases inside #welcome-view to prevent duplicates
-  function cleanupDuplicateCanvases() {
-    if (!welcomeView) {
-      return;
-    }
-    var canvases = welcomeView.querySelectorAll("canvas.vanta-canvas");
-    for (var i = 0; i < canvases.length; i += 1) {
-      if (canvases[i].parentNode === welcomeView) {
-        welcomeView.removeChild(canvases[i]);
-      }
+  function prefersReducedMotion() {
+    return (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
+  }
+
+  function clearVantaCanvases() {
+    if (!heroBanner) return;
+    var canvases = heroBanner.querySelectorAll("canvas.vanta-canvas");
+    for (var i = 0; i < canvases.length; i++) {
+      canvases[i].remove();
     }
   }
 
-  // Safely destroy the active Vanta.js DOTS instance
-  function destroyVantaBackground() {
-    if (vantaEffect) {
-      try {
-        if (typeof vantaEffect.destroy === "function") {
-          vantaEffect.destroy();
-        }
-      } catch (err) {
-        console.warn("Vanta.js cleanup warning:", err);
-      }
-      vantaEffect = null;
-    }
-    cleanupDuplicateCanvases();
-  }
-
-  // Initialize Vanta.js DOTS once when #welcome-view exists and is active
   function initVantaBackground() {
-    if (!welcomeView || !welcomeView.classList.contains("view-active")) {
+    if (!heroBanner || !welcomeView) return;
+    if (welcomeView.classList.contains("view-hidden")) return;
+    if (prefersReducedMotion()) return;
+    if (vantaEffect) return;
+    if (typeof window.VANTA === "undefined" || typeof window.VANTA.DOTS !== "function") {
       return;
     }
-
-    if (vantaEffect) {
+    if (typeof window.THREE === "undefined") {
       return;
     }
-
-    if (!window.THREE || !window.VANTA || typeof window.VANTA.DOTS !== "function") {
-      console.warn("Vanta.js DOTS or Three.js failed to load; using solid fallback background.");
-      return;
-    }
-
-    cleanupDuplicateCanvases();
 
     try {
+      clearVantaCanvases();
       vantaEffect = window.VANTA.DOTS({
-        el: "#welcome-view",
+        el: heroBanner,
         mouseControls: true,
         touchControls: true,
         gyroControls: false,
@@ -82,104 +65,225 @@
         showLines: true
       });
     } catch (err) {
-      console.warn("Vanta.js DOTS initialization failed; using solid fallback background.", err);
+      console.warn("Vanta.js DOTS failed to initialize; falling back to solid background.", err);
       vantaEffect = null;
-      cleanupDuplicateCanvases();
+      clearVantaCanvases();
     }
   }
 
-  // Update CSS variables --mouse-x and --mouse-y on pointer movement
-  function handleMouseMove(event) {
-    if (!welcomeView || !welcomeView.classList.contains("view-active")) {
-      return;
+  function destroyVantaBackground() {
+    if (vantaEffect) {
+      try {
+        if (typeof vantaEffect.destroy === "function") {
+          vantaEffect.destroy();
+        }
+      } catch (err) {
+        console.warn("Error while destroying Vanta.js instance:", err);
+      }
+      vantaEffect = null;
     }
-
-    var rect = welcomeView.getBoundingClientRect();
-    var posX = event.clientX - rect.left;
-    var posY = event.clientY - rect.top;
-
-    welcomeView.style.setProperty("--mouse-x", posX + "px");
-    welcomeView.style.setProperty("--mouse-y", posY + "px");
+    clearVantaCanvases();
   }
 
-  // Clean 0.4s fade out of View 1 -> fade in of View 2 scrolled to top
-  function goToCalculatorView() {
-    if (isTransitioning || !welcomeView || !calculatorView) {
+  function closeMobileMenu() {
+    if (!primaryNav || !navMenuToggle) return;
+    primaryNav.classList.remove("is-open");
+    navMenuToggle.setAttribute("aria-expanded", "false");
+  }
+
+  function setActiveNav(targetName) {
+    for (var i = 0; i < navLinks.length; i++) {
+      var btn = navLinks[i];
+      if (btn.getAttribute("data-nav") === targetName) {
+        btn.classList.add("is-active");
+        btn.setAttribute("aria-current", "page");
+      } else {
+        btn.classList.remove("is-active");
+        btn.removeAttribute("aria-current");
+      }
+    }
+  }
+
+  function scrollToElementWithOffset(el) {
+    if (!el) {
+      window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
       return;
     }
-    isTransitioning = true;
+    var navbar = document.getElementById("site-navbar");
+    var offset = navbar ? navbar.offsetHeight + 16 : 80;
+    var rect = el.getBoundingClientRect();
+    var targetTop = Math.max(0, window.pageYOffset + rect.top - offset);
+    window.scrollTo({
+      top: targetTop,
+      behavior: prefersReducedMotion() ? "auto" : "smooth"
+    });
+  }
 
-    welcomeView.classList.add("view-fading-out");
+  function showView(targetView, onShown) {
+    if (!welcomeView || !calculatorView) return;
 
-    window.setTimeout(function () {
-      destroyVantaBackground();
+    var leavingView = targetView === calculatorView ? welcomeView : calculatorView;
+    var alreadyActive = targetView.classList.contains("view-active") &&
+      !targetView.classList.contains("view-hidden");
 
-      welcomeView.classList.remove("view-active", "view-fading-out");
-      welcomeView.classList.add("view-hidden");
+    if (alreadyActive) {
+      if (targetView === calculatorView && window.solarDashboard && typeof window.solarDashboard.refreshCharts === "function") {
+        window.solarDashboard.refreshCharts();
+      }
+      if (typeof onShown === "function") onShown();
+      return;
+    }
 
-      calculatorView.classList.remove("view-hidden");
-      calculatorView.classList.add("view-active");
+    if (activeTransitionTimer) {
+      clearTimeout(activeTransitionTimer);
+      activeTransitionTimer = null;
+    }
 
-      if (window.solarDashboard && typeof window.solarDashboard.refreshCharts === "function") {
+    leavingView.classList.remove("view-active");
+    leavingView.classList.add("view-leaving");
+
+    var finalizeSwitch = function () {
+      leavingView.classList.remove("view-leaving");
+      leavingView.classList.add("view-hidden");
+
+      if (leavingView === welcomeView) {
+        destroyVantaBackground();
+      }
+
+      targetView.classList.remove("view-hidden");
+      targetView.classList.add("view-active");
+
+      if (targetView === welcomeView) {
+        initVantaBackground();
+      } else if (window.solarDashboard && typeof window.solarDashboard.refreshCharts === "function") {
         window.solarDashboard.refreshCharts();
       }
 
-      window.scrollTo({ top: 0, behavior: "instant" });
-      isTransitioning = false;
-    }, VIEW_FADE_MS);
+      if (typeof onShown === "function") {
+        onShown();
+      }
+    };
+
+    if (prefersReducedMotion()) {
+      finalizeSwitch();
+    } else {
+      activeTransitionTimer = setTimeout(function () {
+        activeTransitionTimer = null;
+        finalizeSwitch();
+      }, VIEW_FADE_MS);
+    }
   }
 
-  // Clean 0.4s fade out of View 2 -> fade in of View 1
-  function returnToWelcomeView() {
-    if (isTransitioning || !welcomeView || !calculatorView) {
+  function navigateTo(targetName) {
+    closeMobileMenu();
+
+    if (targetName === "home") {
+      setActiveNav("home");
+      showView(welcomeView, function () {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+      });
       return;
     }
-    isTransitioning = true;
 
-    calculatorView.classList.add("view-fading-out");
-
-    window.setTimeout(function () {
-      calculatorView.classList.remove("view-active", "view-fading-out");
-      calculatorView.classList.add("view-hidden");
-
-      welcomeView.classList.remove("view-hidden");
-      welcomeView.classList.add("view-active");
-
-      initVantaBackground();
-      if (vantaEffect && typeof vantaEffect.resize === "function") {
-        window.requestAnimationFrame(function () {
-          if (vantaEffect && typeof vantaEffect.resize === "function") {
-            vantaEffect.resize();
-          }
+    if (targetName === "how-it-works") {
+      setActiveNav("how-it-works");
+      showView(welcomeView, function () {
+        requestAnimationFrame(function () {
+          scrollToElementWithOffset(howItWorksSection);
         });
-      }
+      });
+      return;
+    }
 
-      window.scrollTo({ top: 0, behavior: "instant" });
-      isTransitioning = false;
-    }, VIEW_FADE_MS);
+    if (targetName === "calculator") {
+      setActiveNav("calculator");
+      showView(calculatorView, function () {
+        window.scrollTo({ top: 0, behavior: "auto" });
+      });
+      return;
+    }
+
+    if (targetName === "about") {
+      setActiveNav("about");
+      showView(calculatorView, function () {
+        requestAnimationFrame(function () {
+          scrollToElementWithOffset(aboutSection);
+        });
+      });
+    }
   }
 
-  // Initialize Vanta.js DOTS once DOM is ready
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initVantaBackground, { once: true });
-  } else {
-    initVantaBackground();
+  // Bind navigation controls
+  for (var i = 0; i < navLinks.length; i++) {
+    (function (btn) {
+      btn.addEventListener("click", function () {
+        var target = btn.getAttribute("data-nav");
+        if (target) navigateTo(target);
+      });
+    })(navLinks[i]);
   }
 
-  window.addEventListener("pagehide", destroyVantaBackground);
-
-  // Set default spotlight position near top-center for touch/initial load
-  if (welcomeView) {
-    welcomeView.style.setProperty("--mouse-x", "50%");
-    welcomeView.style.setProperty("--mouse-y", "28%");
-    welcomeView.addEventListener("mousemove", handleMouseMove);
+  if (navBrandLink) {
+    navBrandLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      navigateTo("home");
+    });
   }
 
   if (switchToSolarBtn) {
-    switchToSolarBtn.addEventListener("click", goToCalculatorView);
+    switchToSolarBtn.addEventListener("click", function () {
+      navigateTo("calculator");
+    });
+  }
+
+  if (homeBottomCtaBtn) {
+    homeBottomCtaBtn.addEventListener("click", function () {
+      navigateTo("calculator");
+    });
+  }
+
+  if (heroHowItWorksBtn) {
+    heroHowItWorksBtn.addEventListener("click", function () {
+      navigateTo("how-it-works");
+    });
   }
 
   if (backWelcomeBtn) {
-    backWelcomeBtn.addEventListener("click", returnToWelcomeView);
+    backWelcomeBtn.addEventListener("click", function () {
+      navigateTo("home");
+    });
+  }
+
+  if (navMenuToggle && primaryNav) {
+    navMenuToggle.addEventListener("click", function () {
+      var isOpen = primaryNav.classList.toggle("is-open");
+      navMenuToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && primaryNav.classList.contains("is-open")) {
+        closeMobileMenu();
+        navMenuToggle.focus();
+      }
+    });
+  }
+
+  window.addEventListener("resize", function () {
+    if (vantaEffect && typeof vantaEffect.resize === "function") {
+      try {
+        vantaEffect.resize();
+      } catch (e) {
+        // Ignore transient resize errors during view swaps
+      }
+    }
+    if (window.innerWidth > 768) {
+      closeMobileMenu();
+    }
+  });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initVantaBackground);
+  } else {
+    initVantaBackground();
   }
 })();

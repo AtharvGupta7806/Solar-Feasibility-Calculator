@@ -24,10 +24,13 @@
   // Input elements
   var billNumberInput = document.getElementById("bill-number");
   var billSliderInput = document.getElementById("bill-slider");
+  var billValidationMsgEl = document.getElementById("bill-validation-msg");
   var roofNumberInput = document.getElementById("roof-number");
   var roofSliderInput = document.getElementById("roof-slider");
+  var roofValidationMsgEl = document.getElementById("roof-validation-msg");
   var tariffSelect = document.getElementById("tariff-select");
   var irradianceSelect = document.getElementById("irradiance-select");
+  var resetCalculatorBtn = document.getElementById("reset-calculator-btn");
 
   // Score hero elements
   var scoreRingProgress = document.getElementById("score-ring-progress");
@@ -945,14 +948,57 @@
     updateArchitecturalVisuals(results);
   }
 
+  // Show inline validation message for empty or out-of-range numeric inputs
+  function setFieldValidation(msgEl, inputEl, message) {
+    if (inputEl) {
+      if (message) {
+        inputEl.setAttribute("aria-invalid", "true");
+      } else {
+        inputEl.removeAttribute("aria-invalid");
+      }
+    }
+    if (!msgEl) return;
+    if (message) {
+      msgEl.textContent = message;
+      msgEl.hidden = false;
+    } else {
+      msgEl.textContent = "";
+      msgEl.hidden = true;
+    }
+  }
+
+  function validateNumericInput(rawValue, minVal, maxVal, msgEl, inputEl, minLabel, maxLabel) {
+    var trimmed = String(rawValue || "").trim();
+    if (!trimmed) {
+      setFieldValidation(msgEl, inputEl, "Enter a value between " + minLabel + " and " + maxLabel + ". Using " + minLabel + " for calculation.");
+      return;
+    }
+    var parsed = parseFloat(trimmed);
+    if (isNaN(parsed)) {
+      setFieldValidation(msgEl, inputEl, "Please enter a valid number between " + minLabel + " and " + maxLabel + ".");
+      return;
+    }
+    if (parsed < minVal) {
+      setFieldValidation(msgEl, inputEl, "Minimum supported value is " + minLabel + ". Adjusted in estimates.");
+      return;
+    }
+    if (parsed > maxVal) {
+      setFieldValidation(msgEl, inputEl, "Maximum supported value is " + maxLabel + ". Adjusted in estimates.");
+      return;
+    }
+    setFieldValidation(msgEl, inputEl, "");
+  }
+
   // Bind synchronized number + slider input pairs
   function setupInputListeners() {
     billSliderInput.addEventListener("input", function () {
       billNumberInput.value = billSliderInput.value;
+      setFieldValidation(billValidationMsgEl, billNumberInput, "");
       runDashboardUpdate();
     });
 
     billNumberInput.addEventListener("input", function () {
+      validateNumericInput(billNumberInput.value, 500, 25000, billValidationMsgEl, billNumberInput, "\u20B9500", "\u20B925,000");
       var parsed = parseFloat(billNumberInput.value);
       if (!isNaN(parsed)) {
         billSliderInput.value = clampNumber(parsed, 500, 25000);
@@ -964,15 +1010,18 @@
       var clamped = clampNumber(parseFloat(billNumberInput.value), 500, 25000);
       billNumberInput.value = String(clamped);
       billSliderInput.value = String(clamped);
+      setFieldValidation(billValidationMsgEl, billNumberInput, "");
       runDashboardUpdate();
     });
 
     roofSliderInput.addEventListener("input", function () {
       roofNumberInput.value = roofSliderInput.value;
+      setFieldValidation(roofValidationMsgEl, roofNumberInput, "");
       runDashboardUpdate();
     });
 
     roofNumberInput.addEventListener("input", function () {
+      validateNumericInput(roofNumberInput.value, 50, 2000, roofValidationMsgEl, roofNumberInput, "50 sq. ft.", "2,000 sq. ft.");
       var parsed = parseFloat(roofNumberInput.value);
       if (!isNaN(parsed)) {
         roofSliderInput.value = clampNumber(parsed, 50, 2000);
@@ -984,11 +1033,26 @@
       var clamped = clampNumber(parseFloat(roofNumberInput.value), 50, 2000);
       roofNumberInput.value = String(clamped);
       roofSliderInput.value = String(clamped);
+      setFieldValidation(roofValidationMsgEl, roofNumberInput, "");
       runDashboardUpdate();
     });
 
     tariffSelect.addEventListener("change", runDashboardUpdate);
     irradianceSelect.addEventListener("change", runDashboardUpdate);
+
+    if (resetCalculatorBtn) {
+      resetCalculatorBtn.addEventListener("click", function () {
+        billNumberInput.value = "3000";
+        billSliderInput.value = "3000";
+        roofNumberInput.value = "300";
+        roofSliderInput.value = "300";
+        tariffSelect.value = "7.5";
+        irradianceSelect.value = "4.6";
+        setFieldValidation(billValidationMsgEl, billNumberInput, "");
+        setFieldValidation(roofValidationMsgEl, roofNumberInput, "");
+        runDashboardUpdate();
+      });
+    }
   }
 
   if (themeToggleBtn) {
@@ -997,9 +1061,10 @@
 
   window.addEventListener("resize", refreshCharts);
 
-  // Expose chart refresh helper for welcome.js view transition
+  // Expose chart refresh & calculation engine helper for testing and view transition
   window.solarDashboard = {
-    refreshCharts: refreshCharts
+    refreshCharts: refreshCharts,
+    computeSolarResults: computeSolarResults
   };
 
   // Initialize theme and dashboard on load
