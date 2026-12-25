@@ -1533,6 +1533,109 @@ tr.tier-recommended .rec-tag {
   display: inline-block;
 }
 
+.benchmark-tier-title {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.benchmark-tier-title .rec-tag {
+  margin-left: 0;
+}
+
+@media (max-width: 680px) {
+  .benchmark-table-scroll {
+    overflow-x: visible;
+  }
+
+  .benchmark-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .benchmark-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .benchmark-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+
+  .benchmark-table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-base);
+  }
+
+  .benchmark-table tbody tr.tier-recommended {
+    background-color: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .benchmark-table tbody tr:hover {
+    background-color: var(--bg-base);
+  }
+
+  .benchmark-table tbody tr.tier-recommended:hover {
+    background-color: var(--accent-soft);
+  }
+
+  .benchmark-table td {
+    display: block;
+    padding: 0;
+    border-bottom: none;
+    min-width: 0;
+    font-size: 14px;
+  }
+
+  .benchmark-table td::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .benchmark-table td:first-child {
+    grid-column: 1 / -1;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .benchmark-table .benchmark-tier-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 15.5px;
+  }
+
+  .benchmark-table .rec-tag {
+    margin-left: 0;
+  }
+}
+
 /* =====================================================================
    ABOUT / METHODOLOGY ACCORDIONS
    ===================================================================== */
